@@ -1,0 +1,1065 @@
+== scenario statistics (per suite x magnitude): mean/median n_red, n_yel; bs_off; collapses
+                 n_red          n_yel         n_collapse       
+                  mean median    mean  median       mean median
+suite       mag                                                
+main_normal 6.0   67.9   30.0  1245.3  1190.5        3.4    2.5
+            6.5  689.4  465.0  5183.6  4659.0       39.0   18.5
+            7.0  767.6  289.0  5794.9  3685.0       35.0    9.0
+main_stress 6.0   67.6   15.0  1387.6   868.0        3.5    1.0
+            6.5  476.9  159.0  3791.1  3268.0       21.6    8.0
+            7.0  708.7  294.0  5659.1  4350.0       37.7   11.0
+                bs_off_t0                 bs_off_2h                 dev_alive                  n_inst            
+                     mean     min     max      mean     min     max      mean     min     max    mean   min   max
+suite       mag                                                                                                  
+main_normal 6.0    0.0101  0.0000  0.0508    0.0130  0.0000  0.0667    0.9994  0.9976  1.0000  5362.0  5362  5362
+            6.5    0.0489  0.0063  0.1556    0.0593  0.0095  0.1968    0.9951  0.9757  1.0000  5466.0  5466  5466
+            7.0    0.0656  0.0159  0.2032    0.0820  0.0190  0.2571    0.9947  0.9723  0.9998  5517.0  5517  5517
+main_stress 6.0    0.7999  0.7429  0.8540    0.8673  0.8254  0.9079    0.9995  0.9968  1.0000  5362.0  5362  5362
+            6.5    0.7937  0.7556  0.8286    0.8631  0.8349  0.8857    0.9967  0.9826  1.0000  5466.0  5466  5466
+            7.0    0.8099  0.7873  0.8508    0.8744  0.8381  0.9143    0.9953  0.9770  1.0000  5517.0  5517  5517
+reps: {('main_normal', 6.0): 12, ('main_normal', 6.5): 12, ('main_normal', 7.0): 12, ('main_stress', 6.0): 25, ('main_stress', 6.5): 25, ('main_stress', 7.0): 25}
+
+== prior vs oracle (normal network)
+M6.0: FG prior 3,509 oracle 590 red 83%  red_flagged prior 0% oracle 73% red_recall oracle 10%
+M6.5: FG prior 38,051 oracle 1,939 red 95%  red_flagged prior 0% oracle 80% red_recall oracle 26%
+M7.0: FG prior 40,327 oracle 1,969 red 95%  red_flagged prior 16% oracle 79% red_recall oracle 22%
+stress M6.0: FG prior 3,531 oracle 687 red_flagged oracle 55%
+stress M6.5: FG prior 28,876 oracle 1,498 red_flagged oracle 74%
+stress M7.0: FG prior 35,974 oracle 2,322 red_flagged oracle 82%
+
+== reports delivered by 120 min, FEAT-FIFO, fraction of instrumented alive
+main_normal 6.0 n_rep/n_inst mean 1.0 undelivered 0.0
+main_normal 6.5 n_rep/n_inst mean 0.995 undelivered 0.005
+main_normal 7.0 n_rep/n_inst mean 0.996 undelivered 0.004
+main_stress 6.0 n_rep/n_inst mean 0.407 undelivered 0.593
+main_stress 6.5 n_rep/n_inst mean 0.407 undelivered 0.593
+main_stress 7.0 n_rep/n_inst mean 0.391 undelivered 0.609
+lost by tag (FEAT-FIFO, 2h):
+             lost_g  lost_y  lost_r
+suite                              
+main_normal   0.003   0.002   0.310
+main_stress   0.598   0.590   0.728
+
+== FEAT-FIFO vs RAW-FIFO
+           suite  mag     t          a         b           metric      mean_a      mean_b        diff     rel       ci_lo      ci_hi  p_wilcoxon
+24   main_normal  6.0   300  FEAT-FIFO  RAW-FIFO  false_green_occ   1134.3802   1373.0489   -238.6686 -0.1738   -488.5856   -33.0948      0.0781
+25   main_normal  6.5   300  FEAT-FIFO  RAW-FIFO  false_green_occ   4082.3219   7576.3661  -3494.0442 -0.4612  -5998.5307 -1458.2978      0.0020
+26   main_normal  7.0   300  FEAT-FIFO  RAW-FIFO  false_green_occ   4295.9840   8119.3523  -3823.3683 -0.4709  -7439.7365 -1026.0860      0.0049
+27   main_stress  6.0   300  FEAT-FIFO  RAW-FIFO  false_green_occ   2641.0924   3316.2895   -675.1972 -0.2036  -1386.2396  -119.3811      0.0180
+28   main_stress  6.5   300  FEAT-FIFO  RAW-FIFO  false_green_occ   8581.4124  23760.7019 -15179.2895 -0.6388 -27664.6055 -5425.8436      0.0022
+29   main_stress  7.0   300  FEAT-FIFO  RAW-FIFO  false_green_occ  11920.4210  25242.9753 -13322.5543 -0.5278 -25573.6214 -3669.4896      0.0005
+72   main_normal  6.0   300  FEAT-FIFO  RAW-FIFO      red_flagged      0.4921      0.3847      0.1074  0.2792     -0.0114     0.2300      0.0781
+73   main_normal  6.5   300  FEAT-FIFO  RAW-FIFO      red_flagged      0.6872      0.5582      0.1291  0.2312      0.0546     0.2284      0.0010
+74   main_normal  7.0   300  FEAT-FIFO  RAW-FIFO      red_flagged      0.6763      0.5638      0.1125  0.1996      0.0442     0.1826      0.0122
+75   main_stress  6.0   300  FEAT-FIFO  RAW-FIFO      red_flagged      0.0998      0.0123      0.0874  7.0838      0.0187     0.1737      0.0180
+76   main_stress  6.5   300  FEAT-FIFO  RAW-FIFO      red_flagged      0.3503      0.0737      0.2766  3.7517      0.1338     0.4158      0.0025
+77   main_stress  7.0   300  FEAT-FIFO  RAW-FIFO      red_flagged      0.3844      0.2047      0.1797  0.8776      0.0930     0.2691      0.0017
+120  main_normal  6.0   300  FEAT-FIFO  RAW-FIFO        real_cost   1541.7500   1597.0000    -55.2500 -0.0346   -168.4229    11.8333      0.9546
+121  main_normal  6.5   300  FEAT-FIFO  RAW-FIFO        real_cost   7033.0000   7921.7500   -888.7500 -0.1122  -1360.5125  -480.4958      0.0005
+122  main_normal  7.0   300  FEAT-FIFO  RAW-FIFO        real_cost   7965.0000   9230.0833  -1265.0833 -0.1371  -2988.8542  -259.6646      0.0005
+123  main_stress  6.0   300  FEAT-FIFO  RAW-FIFO        real_cost   2094.7600   2046.1600     48.6000  0.0238   -173.1670   337.8930      0.5935
+124  main_stress  6.5   300  FEAT-FIFO  RAW-FIFO        real_cost   6528.8800   8448.7600  -1919.8800 -0.2272  -3123.9870  -973.6450      0.0002
+125  main_stress  7.0   300  FEAT-FIFO  RAW-FIFO        real_cost   9608.7200  12039.9600  -2431.2400 -0.2019  -4388.2200  -869.5250      0.0005
+168  main_normal  6.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ    866.7040   1306.7853   -440.0813 -0.3368   -833.3166  -100.5507      0.0977
+169  main_normal  6.5   600  FEAT-FIFO  RAW-FIFO  false_green_occ   2867.1106   5430.2127  -2563.1022 -0.4720  -3922.5009 -1211.4173      0.0068
+170  main_normal  7.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ   3349.8499   5900.7701  -2550.9202 -0.4323  -4617.8718  -824.8236      0.0015
+171  main_stress  6.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ   1776.4917   2957.7642  -1181.2725 -0.3994  -2528.3658   -77.5399      0.0229
+172  main_stress  6.5   600  FEAT-FIFO  RAW-FIFO  false_green_occ   5024.1984  10728.2598  -5704.0614 -0.5317  -9343.8443 -2566.4604      0.0017
+173  main_stress  7.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ   8375.5631  19362.2344 -10986.6712 -0.5674 -19390.7026 -4110.2116      0.0025
+216  main_normal  6.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.5450      0.5188      0.0262  0.0505     -0.1806     0.1867      0.5469
+217  main_normal  6.5   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.7368      0.6034      0.1334  0.2210      0.0478     0.2313      0.0186
+218  main_normal  7.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.7246      0.6160      0.1086  0.1764      0.0557     0.1752      0.0005
+219  main_stress  6.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.2071      0.0851      0.1220  1.4345      0.0278     0.2339      0.0342
+220  main_stress  6.5   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.4978      0.2687      0.2290  0.8523      0.1122     0.3522      0.0010
+221  main_stress  7.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.4994      0.2703      0.2291  0.8476      0.1255     0.3313      0.0008
+264  main_normal  6.0   600  FEAT-FIFO  RAW-FIFO        real_cost   1473.5000   1613.5000   -140.0000 -0.0868   -273.7562   -39.1667      0.0420
+265  main_normal  6.5   600  FEAT-FIFO  RAW-FIFO        real_cost   6593.6667   7218.3333   -624.6667 -0.0865  -1058.8812  -207.7208      0.0186
+266  main_normal  7.0   600  FEAT-FIFO  RAW-FIFO        real_cost   7491.5833   8566.4167  -1074.8333 -0.1255  -2341.1104  -309.7479      0.0010
+267  main_stress  6.0   600  FEAT-FIFO  RAW-FIFO        real_cost   1867.3600   2024.5200   -157.1600 -0.0776   -388.0840     4.5600      0.5123
+268  main_stress  6.5   600  FEAT-FIFO  RAW-FIFO        real_cost   5626.7200   7148.1200  -1521.4000 -0.2128  -2321.8180  -856.4840      0.0000
+269  main_stress  7.0   600  FEAT-FIFO  RAW-FIFO        real_cost   8823.0800  11082.4000  -2259.3200 -0.2039  -3559.4290 -1112.3650      0.0000
+312  main_normal  6.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ    745.7905    925.4966   -179.7061 -0.1942   -479.7661    23.8302      0.1953
+313  main_normal  6.5  1800  FEAT-FIFO  RAW-FIFO  false_green_occ   2013.4952   3692.9795  -1679.4843 -0.4548  -2590.9986  -857.4469      0.0020
+314  main_normal  7.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ   2245.2921   2984.6222   -739.3301 -0.2477  -1238.1858  -277.2462      0.0093
+315  main_stress  6.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ   1120.9833   2269.4451  -1148.4617 -0.5061  -2194.4352  -424.5116      0.0004
+316  main_stress  6.5  1800  FEAT-FIFO  RAW-FIFO  false_green_occ   3760.9509   8670.2973  -4909.3464 -0.5662  -7936.6437 -2370.2738      0.0003
+317  main_stress  7.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ   4909.0169  13288.4553  -8379.4384 -0.6306 -13464.3411 -4577.1191      0.0000
+360  main_normal  6.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.6986      0.6186      0.0800  0.1294      0.0025     0.1764      0.1562
+361  main_normal  6.5  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.7933      0.7199      0.0734  0.1019      0.0393     0.1183      0.0020
+362  main_normal  7.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.7842      0.7139      0.0703  0.0985      0.0359     0.1109      0.0024
+363  main_stress  6.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.3834      0.1308      0.2527  1.9325      0.1546     0.3572      0.0007
+364  main_stress  6.5  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.5989      0.3369      0.2620  0.7777      0.1535     0.3726      0.0001
+365  main_stress  7.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.6352      0.3748      0.2605  0.6950      0.1781     0.3498      0.0000
+408  main_normal  6.0  1800  FEAT-FIFO  RAW-FIFO        real_cost   1378.9167   1483.5833   -104.6667 -0.0705   -186.3438   -38.6667      0.0010
+409  main_normal  6.5  1800  FEAT-FIFO  RAW-FIFO        real_cost   5911.1667   6625.2500   -714.0833 -0.1078  -1039.5021  -414.4958      0.0005
+410  main_normal  7.0  1800  FEAT-FIFO  RAW-FIFO        real_cost   6901.0833   7730.0000   -828.9167 -0.1072  -1554.9542  -325.3312      0.0005
+411  main_stress  6.0  1800  FEAT-FIFO  RAW-FIFO        real_cost   1749.4400   2018.9200   -269.4800 -0.1335   -523.6870   -77.6330      0.0004
+412  main_stress  6.5  1800  FEAT-FIFO  RAW-FIFO        real_cost   5171.4800   6622.3600  -1450.8800 -0.2191  -2290.2440  -743.0560      0.0000
+413  main_stress  7.0  1800  FEAT-FIFO  RAW-FIFO        real_cost   7865.5200   9906.2800  -2040.7600 -0.2060  -3132.4750 -1144.9550      0.0000
+456  main_normal  6.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ    582.6447    776.5121   -193.8674 -0.2497   -468.8355    -8.4109      0.1094
+457  main_normal  6.5  3600  FEAT-FIFO  RAW-FIFO  false_green_occ   2016.7294   3248.3098  -1231.5804 -0.3791  -2056.2360  -588.9739      0.0010
+458  main_normal  7.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ   2062.9745   2692.7486   -629.7742 -0.2339   -996.9827  -287.0591      0.0010
+459  main_stress  6.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ    987.5656   2054.1120  -1066.5464 -0.5192  -2097.5075  -382.8970      0.0006
+460  main_stress  6.5  3600  FEAT-FIFO  RAW-FIFO  false_green_occ   2965.4441   7293.8651  -4328.4210 -0.5934  -7041.3150 -2032.0917      0.0002
+461  main_stress  7.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ   3863.8095  10080.1532  -6216.3438 -0.6167  -8973.2560 -3869.6769      0.0000
+504  main_normal  6.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.7259      0.6661      0.0598  0.0898      0.0030     0.1450      0.0781
+505  main_normal  6.5  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.7990      0.7563      0.0427  0.0564      0.0244     0.0614      0.0020
+506  main_normal  7.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.8009      0.7544      0.0464  0.0616      0.0217     0.0747      0.0059
+507  main_stress  6.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.4233      0.1693      0.2539  1.4997      0.1517     0.3593      0.0004
+508  main_stress  6.5  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.6378      0.3728      0.2650  0.7110      0.1531     0.3854      0.0002
+509  main_stress  7.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.6973      0.4462      0.2511  0.5626      0.1700     0.3357      0.0000
+552  main_normal  6.0  3600  FEAT-FIFO  RAW-FIFO        real_cost   1346.5833   1450.0833   -103.5000 -0.0714   -176.0021   -45.2479      0.0010
+553  main_normal  6.5  3600  FEAT-FIFO  RAW-FIFO        real_cost   5694.4167   6289.0000   -594.5833 -0.0945   -888.2562  -317.9104      0.0010
+554  main_normal  7.0  3600  FEAT-FIFO  RAW-FIFO        real_cost   6651.7500   7410.5833   -758.8333 -0.1024  -1485.2979  -276.0667      0.0005
+555  main_stress  6.0  3600  FEAT-FIFO  RAW-FIFO        real_cost   1672.8400   1900.5600   -227.7200 -0.1198   -405.6570   -95.1590      0.0002
+556  main_stress  6.5  3600  FEAT-FIFO  RAW-FIFO        real_cost   4893.6400   6266.3600  -1372.7200 -0.2191  -2084.9660  -777.2300      0.0000
+557  main_stress  7.0  3600  FEAT-FIFO  RAW-FIFO        real_cost   7328.8000   9072.8800  -1744.0800 -0.1922  -2389.1230 -1154.5110      0.0000
+600  main_normal  6.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ    590.2325    615.9086    -25.6761 -0.0417    -75.6501    19.1389      0.3125
+601  main_normal  6.5  7200  FEAT-FIFO  RAW-FIFO  false_green_occ   1929.2264   2290.7214   -361.4949 -0.1578   -727.6281    28.1961      0.1055
+602  main_normal  7.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ   1964.0618   2207.3305   -243.2687 -0.1102   -439.4734   -73.7876      0.0273
+603  main_stress  6.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ    906.7174   2061.4986  -1154.7811 -0.5602  -2148.0850  -465.5712      0.0003
+604  main_stress  6.5  7200  FEAT-FIFO  RAW-FIFO  false_green_occ   2435.0866   6321.5383  -3886.4517 -0.6148  -6167.2567 -1962.8395      0.0000
+605  main_stress  7.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ   3020.6172   9503.3185  -6482.7013 -0.6822 -10420.1489 -3590.9192      0.0000
+648  main_normal  6.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.7252      0.7181      0.0071  0.0099     -0.0044     0.0193      0.3125
+649  main_normal  6.5  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.8017      0.7871      0.0146  0.0185     -0.0016     0.0343      0.1641
+650  main_normal  7.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.7906      0.7828      0.0078  0.0099     -0.0021     0.0193      0.1641
+651  main_stress  6.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.4712      0.1860      0.2852  1.5333      0.1985     0.3734      0.0002
+652  main_stress  6.5  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.6854      0.4293      0.2561  0.5965      0.1587     0.3609      0.0000
+653  main_stress  7.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.7481      0.4976      0.2505  0.5033      0.1841     0.3241      0.0000
+696  main_normal  6.0  7200  FEAT-FIFO  RAW-FIFO        real_cost   1334.2500   1397.0833    -62.8333 -0.0450   -107.7542   -27.8312      0.0010
+697  main_normal  6.5  7200  FEAT-FIFO  RAW-FIFO        real_cost   5636.3333   6008.6667   -372.3333 -0.0620   -626.0437  -163.5500      0.0010
+698  main_normal  7.0  7200  FEAT-FIFO  RAW-FIFO        real_cost   6546.8333   7112.6667   -565.8333 -0.0796  -1202.1875  -168.2500      0.0005
+699  main_stress  6.0  7200  FEAT-FIFO  RAW-FIFO        real_cost   1622.3600   1891.8000   -269.4400 -0.1424   -459.3240  -121.8380      0.0000
+700  main_stress  6.5  7200  FEAT-FIFO  RAW-FIFO        real_cost   4664.9200   5957.6800  -1292.7600 -0.2170  -2040.2120  -687.1170      0.0000
+701  main_stress  7.0  7200  FEAT-FIFO  RAW-FIFO        real_cost   6973.0400   8874.4000  -1901.3600 -0.2143  -2735.5520 -1184.9530      0.0000
+
+== FEAT-VoI vs FEAT-FIFO
+           suite  mag     t         a          b           metric      mean_a      mean_b       diff     rel      ci_lo      ci_hi  p_wilcoxon
+0    main_normal  6.0   300  FEAT-VoI  FEAT-FIFO  false_green_occ    979.1228   1134.3802  -155.2574 -0.1369  -403.4303    78.3153      0.3125
+1    main_normal  6.5   300  FEAT-VoI  FEAT-FIFO  false_green_occ   3799.7073   4082.3219  -282.6146 -0.0692  -908.7792   325.0202      0.4648
+2    main_normal  7.0   300  FEAT-VoI  FEAT-FIFO  false_green_occ   3600.8827   4295.9840  -695.1013 -0.1618 -2179.7737   582.0606      0.2334
+3    main_stress  6.0   300  FEAT-VoI  FEAT-FIFO  false_green_occ   2695.4543   2641.0924    54.3620  0.0206  -615.1808   698.5218      0.9528
+4    main_stress  6.5   300  FEAT-VoI  FEAT-FIFO  false_green_occ   9936.1884   8581.4124  1354.7760  0.1579 -1283.7582  5079.7047      0.7112
+5    main_stress  7.0   300  FEAT-VoI  FEAT-FIFO  false_green_occ  12310.5561  11920.4210   390.1351  0.0327 -1336.3289  2336.1878      1.0000
+48   main_normal  6.0   300  FEAT-VoI  FEAT-FIFO      red_flagged      0.4511      0.4921    -0.0410 -0.0833    -0.1456     0.0496      0.8438
+49   main_normal  6.5   300  FEAT-VoI  FEAT-FIFO      red_flagged      0.6975      0.6872     0.0103  0.0150    -0.0229     0.0465      0.7646
+50   main_normal  7.0   300  FEAT-VoI  FEAT-FIFO      red_flagged      0.6979      0.6763     0.0216  0.0319    -0.0094     0.0568      0.2661
+51   main_stress  6.0   300  FEAT-VoI  FEAT-FIFO      red_flagged      0.0801      0.0998    -0.0196 -0.1967    -0.1145     0.0617      0.6784
+52   main_stress  6.5   300  FEAT-VoI  FEAT-FIFO      red_flagged      0.3021      0.3503    -0.0481 -0.1374    -0.1364     0.0336      0.5277
+53   main_stress  7.0   300  FEAT-VoI  FEAT-FIFO      red_flagged      0.3873      0.3844     0.0029  0.0076    -0.0659     0.0761      0.6148
+96   main_normal  6.0   300  FEAT-VoI  FEAT-FIFO        real_cost   1532.8333   1541.7500    -8.9167 -0.0058   -44.0042    22.1667      0.6089
+97   main_normal  6.5   300  FEAT-VoI  FEAT-FIFO        real_cost   6881.0833   7033.0000  -151.9167 -0.0216  -527.6021   113.4167      0.4648
+98   main_normal  7.0   300  FEAT-VoI  FEAT-FIFO        real_cost   7934.6667   7965.0000   -30.3333 -0.0038  -168.0833    89.7500      0.9097
+99   main_stress  6.0   300  FEAT-VoI  FEAT-FIFO        real_cost   1964.6400   2094.7600  -130.1200 -0.0621  -351.9240    29.2140      0.3480
+100  main_stress  6.5   300  FEAT-VoI  FEAT-FIFO        real_cost   6721.0000   6528.8800   192.1200  0.0294  -257.5810   715.8170      0.5944
+101  main_stress  7.0   300  FEAT-VoI  FEAT-FIFO        real_cost   9819.7600   9608.7200   211.0400  0.0220  -247.6510   774.7050      0.8977
+144  main_normal  6.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ    712.1833    866.7040  -154.5207 -0.1783  -310.6561   -28.5678      0.0312
+145  main_normal  6.5   600  FEAT-VoI  FEAT-FIFO  false_green_occ   2897.6681   2867.1106    30.5575  0.0107  -569.6585   825.1361      0.3203
+146  main_normal  7.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ   2552.8740   3349.8499  -796.9759 -0.2379 -1473.9870  -308.9978      0.0015
+147  main_stress  6.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ   1507.0913   1776.4917  -269.4004 -0.1516  -521.4736   -60.9597      0.0217
+148  main_stress  6.5   600  FEAT-VoI  FEAT-FIFO  false_green_occ   4765.0224   5024.1984  -259.1760 -0.0516 -1088.3711   436.7700      0.9032
+149  main_stress  7.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ   6811.4864   8375.5631 -1564.0767 -0.1867 -2739.0200  -381.8664      0.0318
+192  main_normal  6.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.6446      0.5450     0.0997  0.1829     0.0085     0.2148      0.0625
+193  main_normal  6.5   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.7542      0.7368     0.0175  0.0237    -0.0140     0.0510      0.2754
+194  main_normal  7.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.7632      0.7246     0.0386  0.0533     0.0044     0.0784      0.0322
+195  main_stress  6.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.3322      0.2071     0.1251  0.6041     0.0443     0.2211      0.0086
+196  main_stress  6.5   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.5135      0.4978     0.0157  0.0316    -0.0204     0.0530      0.3754
+197  main_stress  7.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.5744      0.4994     0.0749  0.1500    -0.0125     0.1583      0.0296
+240  main_normal  6.0   600  FEAT-VoI  FEAT-FIFO        real_cost   1461.0833   1473.5000   -12.4167 -0.0084   -35.7521     9.9167      0.4805
+241  main_normal  6.5   600  FEAT-VoI  FEAT-FIFO        real_cost   6330.8333   6593.6667  -262.8333 -0.0399  -665.0833    10.5896      0.1514
+242  main_normal  7.0   600  FEAT-VoI  FEAT-FIFO        real_cost   7469.2500   7491.5833   -22.3333 -0.0030  -223.3438   212.6313      0.2661
+243  main_stress  6.0   600  FEAT-VoI  FEAT-FIFO        real_cost   1849.6800   1867.3600   -17.6800 -0.0095   -61.9210    20.2020      0.3461
+244  main_stress  6.5   600  FEAT-VoI  FEAT-FIFO        real_cost   5437.0400   5626.7200  -189.6800 -0.0337  -479.3210    10.2430      0.2904
+245  main_stress  7.0   600  FEAT-VoI  FEAT-FIFO        real_cost   8445.0400   8823.0800  -378.0400 -0.0428  -711.8160   -78.9970      0.0367
+288  main_normal  6.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ    593.0586    745.7905  -152.7318 -0.2048  -321.9822   -17.1332      0.0938
+289  main_normal  6.5  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   1982.0304   2013.4952   -31.4649 -0.0156  -291.0167   245.2721      0.6250
+290  main_normal  7.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   2095.6203   2245.2921  -149.6718 -0.0667  -289.1271   -49.1494      0.0068
+291  main_stress  6.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   1091.9969   1120.9833   -28.9864 -0.0259  -181.9613   138.2998      0.5540
+292  main_stress  6.5  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   3085.8474   3760.9509  -675.1034 -0.1795 -1366.5773   -69.3185      0.1305
+293  main_stress  7.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   4017.1883   4909.0169  -891.8285 -0.1817 -1419.3538  -398.2460      0.0033
+336  main_normal  6.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.7258      0.6986     0.0272  0.0390     0.0010     0.0617      0.1562
+337  main_normal  6.5  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.8052      0.7933     0.0119  0.0150     0.0002     0.0301      0.1289
+338  main_normal  7.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.7968      0.7842     0.0126  0.0160    -0.0000     0.0306      0.1309
+339  main_stress  6.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.4052      0.3834     0.0218  0.0569    -0.0618     0.1062      0.4209
+340  main_stress  6.5  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.6391      0.5989     0.0401  0.0670     0.0016     0.0845      0.0735
+341  main_stress  7.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.7122      0.6352     0.0769  0.1211     0.0336     0.1232      0.0004
+384  main_normal  6.0  1800  FEAT-VoI  FEAT-FIFO        real_cost   1356.6667   1378.9167   -22.2500 -0.0161   -36.8354    -8.3333      0.0195
+385  main_normal  6.5  1800  FEAT-VoI  FEAT-FIFO        real_cost   5794.2500   5911.1667  -116.9167 -0.0198  -169.7542   -68.1646      0.0015
+386  main_normal  7.0  1800  FEAT-VoI  FEAT-FIFO        real_cost   6799.5000   6901.0833  -101.5833 -0.0147  -196.1000   -30.9167      0.0015
+387  main_stress  6.0  1800  FEAT-VoI  FEAT-FIFO        real_cost   1694.1200   1749.4400   -55.3200 -0.0316  -118.9610    -3.2790      0.0593
+388  main_stress  6.5  1800  FEAT-VoI  FEAT-FIFO        real_cost   4954.3600   5171.4800  -217.1200 -0.0420  -362.5630   -91.4390      0.0049
+389  main_stress  7.0  1800  FEAT-VoI  FEAT-FIFO        real_cost   7522.3600   7865.5200  -343.1600 -0.0436  -549.0400  -164.8370      0.0001
+432  main_normal  6.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ    584.9165    582.6447     2.2718  0.0039   -31.4031    34.2146      1.0000
+433  main_normal  6.5  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   1933.5227   2016.7294   -83.2067 -0.0413  -250.5377    35.2078      0.4961
+434  main_normal  7.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   2006.3681   2062.9745   -56.6064 -0.0274  -233.0378    94.0051      1.0000
+435  main_stress  6.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ    861.7019    987.5656  -125.8637 -0.1274  -290.6329    21.7418      0.1914
+436  main_stress  6.5  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   2226.3890   2965.4441  -739.0551 -0.2492 -1453.5075    52.8527      0.0156
+437  main_stress  7.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   3208.7092   3863.8095  -655.1002 -0.1695  -946.3657  -391.1127      0.0000
+480  main_normal  6.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.7244      0.7259    -0.0015 -0.0021    -0.0055     0.0021      0.5000
+481  main_normal  6.5  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.8065      0.7990     0.0074  0.0093     0.0005     0.0167      0.1289
+482  main_normal  7.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.7893      0.8009    -0.0116 -0.0144    -0.0385     0.0049      0.6523
+483  main_stress  6.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.4705      0.4233     0.0473  0.1117    -0.0351     0.1323      0.1394
+484  main_stress  6.5  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.6967      0.6378     0.0589  0.0923     0.0167     0.1038      0.0221
+485  main_stress  7.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.7596      0.6973     0.0623  0.0893     0.0223     0.1075      0.0012
+528  main_normal  6.0  3600  FEAT-VoI  FEAT-FIFO        real_cost   1334.1667   1346.5833   -12.4167 -0.0092   -24.0854    -2.5833      0.0840
+529  main_normal  6.5  3600  FEAT-VoI  FEAT-FIFO        real_cost   5655.6667   5694.4167   -38.7500 -0.0068   -56.7500   -22.5833      0.0005
+530  main_normal  7.0  3600  FEAT-VoI  FEAT-FIFO        real_cost   6612.0833   6651.7500   -39.6667 -0.0060   -85.0833    -5.8333      0.0640
+531  main_stress  6.0  3600  FEAT-VoI  FEAT-FIFO        real_cost   1621.2400   1672.8400   -51.6000 -0.0308   -96.7210   -13.1490      0.0021
+532  main_stress  6.5  3600  FEAT-VoI  FEAT-FIFO        real_cost   4729.0800   4893.6400  -164.5600 -0.0336  -344.5610   -13.0250      0.0207
+533  main_stress  7.0  3600  FEAT-VoI  FEAT-FIFO        real_cost   7117.2400   7328.8000  -211.5600 -0.0289  -306.3630  -131.0780      0.0000
+576  main_normal  6.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ    590.2325    590.2325     0.0000  0.0000     0.0000     0.0000      1.0000
+577  main_normal  6.5  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   1934.1102   1929.2264     4.8837  0.0025     0.0000    13.0073      0.5000
+578  main_normal  7.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   1968.6320   1964.0618     4.5702  0.0023    -3.4047    13.8750      0.5000
+579  main_stress  6.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ    779.6727    906.7174  -127.0447 -0.1401  -269.1716   -13.6972      0.0309
+580  main_stress  6.5  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   1711.4266   2435.0866  -723.6600 -0.2972 -1221.9712  -309.0298      0.0030
+581  main_stress  7.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   2799.4274   3020.6172  -221.1898 -0.0732  -402.3109   -36.4066      0.0255
+624  main_normal  6.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.7252      0.7252     0.0000  0.0000     0.0000     0.0000      1.0000
+625  main_normal  6.5  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.8014      0.8017    -0.0003 -0.0003    -0.0007     0.0000      0.5000
+626  main_normal  7.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.7902      0.7906    -0.0003 -0.0004    -0.0009     0.0000      0.5000
+627  main_stress  6.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.5331      0.4712     0.0619  0.1314     0.0230     0.1060      0.0045
+628  main_stress  6.5  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.7242      0.6854     0.0388  0.0566     0.0100     0.0729      0.0090
+629  main_stress  7.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.7987      0.7481     0.0506  0.0677     0.0176     0.0940      0.0008
+672  main_normal  6.0  7200  FEAT-VoI  FEAT-FIFO        real_cost   1334.3333   1334.2500     0.0833  0.0001     0.0000     0.2500      1.0000
+673  main_normal  6.5  7200  FEAT-VoI  FEAT-FIFO        real_cost   5639.7500   5636.3333     3.4167  0.0006    -0.5833     8.6667      0.3125
+674  main_normal  7.0  7200  FEAT-VoI  FEAT-FIFO        real_cost   6544.9167   6546.8333    -1.9167 -0.0003   -10.1667     3.5854      0.9844
+675  main_stress  6.0  7200  FEAT-VoI  FEAT-FIFO        real_cost   1566.0400   1622.3600   -56.3200 -0.0347   -81.0810   -34.5980      0.0000
+676  main_stress  6.5  7200  FEAT-VoI  FEAT-FIFO        real_cost   4473.8800   4664.9200  -191.0400 -0.0410  -273.6420  -115.3990      0.0001
+677  main_stress  7.0  7200  FEAT-VoI  FEAT-FIFO        real_cost   6720.1200   6973.0400  -252.9200 -0.0363  -377.0480  -148.4770      0.0000
+
+== FEAT-VoI vs FEAT-SPATIAL
+           suite  mag     t         a             b           metric      mean_a      mean_b       diff     rel      ci_lo      ci_hi  p_wilcoxon
+6    main_normal  6.0   300  FEAT-VoI  FEAT-SPATIAL  false_green_occ    979.1228   1387.2778  -408.1550 -0.2942  -793.0495   -83.2554      0.0547
+7    main_normal  6.5   300  FEAT-VoI  FEAT-SPATIAL  false_green_occ   3799.7073   3386.7307   412.9766  0.1219  -188.6791  1107.6279      0.4648
+8    main_normal  7.0   300  FEAT-VoI  FEAT-SPATIAL  false_green_occ   3600.8827   3593.2968     7.5859  0.0021  -638.6440   653.6842      0.9697
+9    main_stress  6.0   300  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2695.4543   3118.7366  -423.2822 -0.1357 -1474.5476   378.2172      0.6784
+10   main_stress  6.5   300  FEAT-VoI  FEAT-SPATIAL  false_green_occ   9936.1884   7998.5279  1937.6605  0.2423 -1457.7016  6107.3408      0.8684
+11   main_stress  7.0   300  FEAT-VoI  FEAT-SPATIAL  false_green_occ  12310.5561  13195.0133  -884.4571 -0.0670 -3525.2791  1032.9090      0.8076
+54   main_normal  6.0   300  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.4511      0.3624     0.0888  0.2450    -0.0152     0.1917      0.1094
+55   main_normal  6.5   300  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.6975      0.7156    -0.0181 -0.0253    -0.0473     0.0102      0.2783
+56   main_normal  7.0   300  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.6979      0.7172    -0.0193 -0.0269    -0.0522     0.0099      0.3652
+57   main_stress  6.0   300  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.0801      0.0631     0.0170  0.2700    -0.0813     0.1215      0.8125
+58   main_stress  6.5   300  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.3021      0.3543    -0.0522 -0.1472    -0.1524     0.0394      0.6529
+59   main_stress  7.0   300  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.3873      0.3968    -0.0095 -0.0239    -0.0794     0.0641      0.5663
+102  main_normal  6.0   300  FEAT-VoI  FEAT-SPATIAL        real_cost   1532.8333   1577.7500   -44.9167 -0.0285  -107.8333     3.1688      0.1748
+103  main_normal  6.5   300  FEAT-VoI  FEAT-SPATIAL        real_cost   6881.0833   6814.7500    66.3333  0.0097  -203.4333   291.2521      0.3804
+104  main_normal  7.0   300  FEAT-VoI  FEAT-SPATIAL        real_cost   7934.6667   7813.2500   121.4167  0.0155   -41.0021   355.9500      0.4126
+105  main_stress  6.0   300  FEAT-VoI  FEAT-SPATIAL        real_cost   1964.6400   2068.4000  -103.7600 -0.0502  -305.6480    43.0830      0.9444
+106  main_stress  6.5   300  FEAT-VoI  FEAT-SPATIAL        real_cost   6721.0000   6451.6000   269.4000  0.0418  -157.4510   804.3130      0.7510
+107  main_stress  7.0   300  FEAT-VoI  FEAT-SPATIAL        real_cost   9819.7600   9655.6400   164.1200  0.0170  -200.2130   501.1390      0.2752
+150  main_normal  6.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ    712.1833    913.1359  -200.9526 -0.2201  -369.5910   -57.9365      0.0234
+151  main_normal  6.5   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2897.6681   2737.0691   160.5990  0.0587  -363.9656   790.7805      1.0000
+152  main_normal  7.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2552.8740   3210.8900  -658.0159 -0.2049 -1406.2273   -86.6390      0.0371
+153  main_stress  6.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   1507.0913   1614.9437  -107.8524 -0.0668  -431.8133   213.8185      0.2343
+154  main_stress  6.5   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   4765.0224   5634.1226  -869.1002 -0.1543 -2022.1498   270.4528      0.1305
+155  main_stress  7.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   6811.4864   7901.1001 -1089.6136 -0.1379 -2096.7617  -126.0868      0.0520
+198  main_normal  6.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.6446      0.5064     0.1382  0.2728     0.0432     0.2440      0.0469
+199  main_normal  6.5   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7542      0.7567    -0.0025 -0.0033    -0.0297     0.0217      1.0000
+200  main_normal  7.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7632      0.7449     0.0183  0.0246     0.0004     0.0384      0.1289
+201  main_stress  6.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.3322      0.2262     0.1060  0.4683     0.0233     0.1988      0.0437
+202  main_stress  6.5   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.5135      0.4503     0.0632  0.1402    -0.0104     0.1439      0.0496
+203  main_stress  7.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.5744      0.5160     0.0583  0.1131    -0.0147     0.1307      0.0593
+246  main_normal  6.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost   1461.0833   1483.8333   -22.7500 -0.0153   -44.0021     1.1688      0.1094
+247  main_normal  6.5   600  FEAT-VoI  FEAT-SPATIAL        real_cost   6330.8333   6429.4167   -98.5833 -0.0153  -258.7521    61.4229      0.2661
+248  main_normal  7.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost   7469.2500   7458.1667    11.0833  0.0015  -137.5208   225.7729      0.5059
+249  main_stress  6.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost   1849.6800   1808.4400    41.2400  0.0228    -2.2410    94.5610      0.1442
+250  main_stress  6.5   600  FEAT-VoI  FEAT-SPATIAL        real_cost   5437.0400   5694.4400  -257.4000 -0.0452  -550.8120   -28.9190      0.1490
+251  main_stress  7.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost   8445.0400   8645.2400  -200.2000 -0.0232  -379.4310   -51.1190      0.0393
+294  main_normal  6.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ    593.0586    688.3450   -95.2864 -0.1384  -238.8097    -4.7092      0.0938
+295  main_normal  6.5  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   1982.0304   2201.6089  -219.5785 -0.0997  -375.1206   -87.6029      0.0098
+296  main_normal  7.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2095.6203   2282.9075  -187.2872 -0.0820  -415.5983    11.0513      0.1230
+297  main_stress  6.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   1091.9969   1208.3890  -116.3920 -0.0963  -291.7832    62.7226      0.1337
+298  main_stress  6.5  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   3085.8474   3211.1877  -125.3403 -0.0390  -610.8143   350.1508      0.8314
+299  main_stress  7.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   4017.1883   4464.6698  -447.4815 -0.1002 -1219.9707   291.5852      0.0219
+342  main_normal  6.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7258      0.7164     0.0094  0.0131    -0.0045     0.0235      0.3125
+343  main_normal  6.5  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8052      0.7873     0.0179  0.0228     0.0022     0.0416      0.0273
+344  main_normal  7.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7968      0.7875     0.0093  0.0118    -0.0188     0.0412      0.3203
+345  main_stress  6.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.4052      0.3473     0.0580  0.1670    -0.0171     0.1460      0.3343
+346  main_stress  6.5  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.6391      0.5867     0.0523  0.0892    -0.0054     0.1120      0.3944
+347  main_stress  7.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7122      0.6592     0.0530  0.0803    -0.0022     0.1182      0.0814
+390  main_normal  6.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost   1356.6667   1389.6667   -33.0000 -0.0237   -59.7521   -12.0833      0.0015
+391  main_normal  6.5  1800  FEAT-VoI  FEAT-SPATIAL        real_cost   5794.2500   5878.4167   -84.1667 -0.0143  -113.7521   -55.4958      0.0010
+392  main_normal  7.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost   6799.5000   6870.8333   -71.3333 -0.0104  -107.9167   -36.7500      0.0005
+393  main_stress  6.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost   1694.1200   1734.2800   -40.1600 -0.0232   -85.3610     6.2020      0.0132
+394  main_stress  6.5  1800  FEAT-VoI  FEAT-SPATIAL        real_cost   4954.3600   5122.5600  -168.2000 -0.0328  -284.1600   -66.7120      0.0088
+395  main_stress  7.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost   7522.3600   7678.4800  -156.1200 -0.0203  -280.8440   -42.1990      0.0042
+438  main_normal  6.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ    584.9165    591.2966    -6.3801 -0.0108   -33.9886    12.2627      1.0000
+439  main_normal  6.5  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   1933.5227   1946.8447   -13.3220 -0.0068   -49.1052    17.9626      0.9375
+440  main_normal  7.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2006.3681   1998.9728     7.3952  0.0037   -34.9422    56.9597      1.0000
+441  main_stress  6.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ    861.7019   1070.7983  -209.0964 -0.1953  -436.9230   -46.1714      0.0131
+442  main_stress  6.5  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2226.3890   2661.6863  -435.2973 -0.1635 -1097.5399   223.6601      0.0630
+443  main_stress  7.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   3208.7092   3510.0932  -301.3840 -0.0859  -630.2909    76.6175      0.0051
+486  main_normal  6.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7244      0.7251    -0.0007 -0.0010    -0.0045     0.0028      0.7500
+487  main_normal  6.5  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8065      0.8030     0.0034  0.0043    -0.0002     0.0093      0.2188
+488  main_normal  7.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7893      0.7885     0.0008  0.0010    -0.0047     0.0076      1.0000
+489  main_stress  6.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.4705      0.3764     0.0941  0.2501     0.0280     0.1718      0.0151
+490  main_stress  6.5  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.6967      0.6499     0.0468  0.0721     0.0101     0.0890      0.0298
+491  main_stress  7.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7596      0.7086     0.0510  0.0720     0.0070     0.1065      0.0119
+534  main_normal  6.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost   1334.1667   1340.5000    -6.3333 -0.0047   -12.5854    -0.4979      0.0469
+535  main_normal  6.5  3600  FEAT-VoI  FEAT-SPATIAL        real_cost   5655.6667   5680.2500   -24.5833 -0.0043   -47.9167    -2.7500      0.0151
+536  main_normal  7.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost   6612.0833   6633.1667   -21.0833 -0.0032   -35.0000    -7.9167      0.0093
+537  main_stress  6.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost   1621.2400   1680.0000   -58.7600 -0.0350  -112.9630   -19.7560      0.0047
+538  main_stress  6.5  3600  FEAT-VoI  FEAT-SPATIAL        real_cost   4729.0800   4869.5600  -140.4800 -0.0288  -266.2460   -35.7970      0.0105
+539  main_stress  7.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost   7117.2400   7239.7600  -122.5200 -0.0169  -194.5240   -44.7500      0.0051
+582  main_normal  6.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ    590.2325    590.2325     0.0000  0.0000     0.0000     0.0000      1.0000
+583  main_normal  6.5  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   1934.1102   1933.9799     0.1303  0.0001    -9.3647     9.7555      1.0000
+584  main_normal  7.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   1968.6320   1976.6127    -7.9807 -0.0040   -23.9421     0.0000      1.0000
+585  main_stress  6.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ    779.6727    907.6248  -127.9521 -0.1410  -230.3826   -32.8265      0.0277
+586  main_stress  6.5  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   1711.4266   2110.6396  -399.2130 -0.1891  -992.4484    15.3801      0.1169
+587  main_stress  7.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2799.4274   2996.5942  -197.1667 -0.0658  -422.0592    -6.2437      0.1135
+630  main_normal  6.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7252      0.7252     0.0000  0.0000     0.0000     0.0000      1.0000
+631  main_normal  6.5  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8014      0.8015    -0.0001 -0.0001    -0.0006     0.0003      1.0000
+632  main_normal  7.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7902      0.7902     0.0001  0.0001     0.0000     0.0003      1.0000
+633  main_stress  6.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.5331      0.4165     0.1166  0.2799     0.0457     0.1953      0.0056
+634  main_stress  6.5  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7242      0.7137     0.0105  0.0147    -0.0103     0.0295      0.0990
+635  main_stress  7.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7987      0.7490     0.0497  0.0664     0.0145     0.0923      0.0125
+678  main_normal  6.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   1334.3333   1334.0833     0.2500  0.0002     0.0000     0.7500      1.0000
+679  main_normal  6.5  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   5639.7500   5635.0833     4.6667  0.0008    -0.5833    11.5021      0.3828
+680  main_normal  7.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   6544.9167   6550.7500    -5.8333 -0.0009   -13.7500    -0.7500      0.0625
+681  main_stress  6.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   1566.0400   1618.5600   -52.5200 -0.0324   -81.1220   -29.4000      0.0001
+682  main_stress  6.5  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   4473.8800   4619.2800  -145.4000 -0.0315  -222.4020   -81.2350      0.0001
+683  main_stress  7.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   6720.1200   6895.3600  -175.2400 -0.0254  -237.1210  -117.7600      0.0000
+
+== FEAT-SPATIAL vs FEAT-FIFO
+           suite  mag     t             a          b           metric      mean_a      mean_b       diff     rel      ci_lo      ci_hi  p_wilcoxon
+18   main_normal  6.0   300  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   1387.2778   1134.3802   252.8976  0.2229   -28.9069   571.2317      0.1094
+19   main_normal  6.5   300  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   3386.7307   4082.3219  -695.5912 -0.1704 -1249.5128  -227.6345      0.0137
+20   main_normal  7.0   300  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   3593.2968   4295.9840  -702.6872 -0.1636 -1962.7142   331.4385      0.2661
+21   main_stress  6.0   300  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   3118.7366   2641.0924   477.6442  0.1809  -155.9501  1304.7994      0.3105
+22   main_stress  6.5   300  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   7998.5279   8581.4124  -582.8845 -0.0679 -3005.2890  1179.2986      0.5862
+23   main_stress  7.0   300  FEAT-SPATIAL  FEAT-FIFO  false_green_occ  13195.0133  11920.4210  1274.5922  0.1069  -585.7662  3566.5117      0.8791
+66   main_normal  6.0   300  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.3624      0.4921    -0.1298 -0.2637    -0.2432    -0.0279      0.0781
+67   main_normal  6.5   300  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.7156      0.6872     0.0284  0.0413     0.0030     0.0564      0.0830
+68   main_normal  7.0   300  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.7172      0.6763     0.0409  0.0605     0.0036     0.0790      0.0425
+69   main_stress  6.0   300  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.0631      0.0998    -0.0367 -0.3675    -0.1038     0.0181      0.3105
+70   main_stress  6.5   300  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.3543      0.3503     0.0040  0.0115    -0.0611     0.0821      0.6791
+71   main_stress  7.0   300  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.3968      0.3844     0.0124  0.0323    -0.0268     0.0516      0.6849
+114  main_normal  6.0   300  FEAT-SPATIAL  FEAT-FIFO        real_cost   1577.7500   1541.7500    36.0000  0.0234   -23.4188   110.7521      0.1289
+115  main_normal  6.5   300  FEAT-SPATIAL  FEAT-FIFO        real_cost   6814.7500   7033.0000  -218.2500 -0.0310  -393.2542   -68.2437      0.0342
+116  main_normal  7.0   300  FEAT-SPATIAL  FEAT-FIFO        real_cost   7813.2500   7965.0000  -151.7500 -0.0191  -432.1750    52.0833      0.6631
+117  main_stress  6.0   300  FEAT-SPATIAL  FEAT-FIFO        real_cost   2068.4000   2094.7600   -26.3600 -0.0126  -239.7870   165.0020      0.8310
+118  main_stress  6.5   300  FEAT-SPATIAL  FEAT-FIFO        real_cost   6451.6000   6528.8800   -77.2800 -0.0118  -394.1270   198.5210      0.5945
+119  main_stress  7.0   300  FEAT-SPATIAL  FEAT-FIFO        real_cost   9655.6400   9608.7200    46.9200  0.0049  -349.0450   514.1680      0.4576
+162  main_normal  6.0   600  FEAT-SPATIAL  FEAT-FIFO  false_green_occ    913.1359    866.7040    46.4319  0.0536   -67.4462   180.4060      0.8438
+163  main_normal  6.5   600  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   2737.0691   2867.1106  -130.0414 -0.0454  -516.9594   318.3385      0.3203
+164  main_normal  7.0   600  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   3210.8900   3349.8499  -138.9599 -0.0415  -555.1332   261.4732      0.4697
+165  main_stress  6.0   600  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   1614.9437   1776.4917  -161.5480 -0.0909  -450.1870    85.2768      0.2787
+166  main_stress  6.5   600  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   5634.1226   5024.1984   609.9242  0.1214  -750.6953  1890.4087      0.2959
+167  main_stress  7.0   600  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   7901.1001   8375.5631  -474.4631 -0.0566 -1237.0591   229.6761      0.4405
+210  main_normal  6.0   600  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.5064      0.5450    -0.0385 -0.0707    -0.1420     0.0498      0.8438
+211  main_normal  6.5   600  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.7567      0.7368     0.0200  0.0271    -0.0046     0.0455      0.2402
+212  main_normal  7.0   600  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.7449      0.7246     0.0203  0.0280    -0.0100     0.0610      0.4238
+213  main_stress  6.0   600  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.2262      0.2071     0.0192  0.0925    -0.0221     0.0611      0.3109
+214  main_stress  6.5   600  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.4503      0.4978    -0.0474 -0.0953    -0.1119     0.0100      0.1084
+215  main_stress  7.0   600  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.5160      0.4994     0.0166  0.0332    -0.0270     0.0667      0.5111
+258  main_normal  6.0   600  FEAT-SPATIAL  FEAT-FIFO        real_cost   1483.8333   1473.5000    10.3333  0.0070    -9.0021    29.9188      0.3633
+259  main_normal  6.5   600  FEAT-SPATIAL  FEAT-FIFO        real_cost   6429.4167   6593.6667  -164.2500 -0.0249  -505.0896    63.0208      0.5195
+260  main_normal  7.0   600  FEAT-SPATIAL  FEAT-FIFO        real_cost   7458.1667   7491.5833   -33.4167 -0.0045  -120.1708    31.0021      0.6772
+261  main_stress  6.0   600  FEAT-SPATIAL  FEAT-FIFO        real_cost   1808.4400   1867.3600   -58.9200 -0.0316  -111.8810   -13.2750      0.0063
+262  main_stress  6.5   600  FEAT-SPATIAL  FEAT-FIFO        real_cost   5694.4400   5626.7200    67.7200  0.0120  -247.5290   346.1790      0.3696
+263  main_stress  7.0   600  FEAT-SPATIAL  FEAT-FIFO        real_cost   8645.2400   8823.0800  -177.8400 -0.0202  -485.2990    87.1280      0.6150
+306  main_normal  6.0  1800  FEAT-SPATIAL  FEAT-FIFO  false_green_occ    688.3450    745.7905   -57.4455 -0.0770  -147.9461    15.5558      0.5625
+307  main_normal  6.5  1800  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   2201.6089   2013.4952   188.1137  0.0934   -20.2824   450.2805      0.5771
+308  main_normal  7.0  1800  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   2282.9075   2245.2921    37.6154  0.0168  -130.8959   228.5841      0.9658
+309  main_stress  6.0  1800  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   1208.3890   1120.9833    87.4057  0.0780   -56.3302   246.3176      0.3109
+310  main_stress  6.5  1800  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   3211.1877   3760.9509  -549.7632 -0.1462 -1243.4158    47.6471      0.0944
+311  main_stress  7.0  1800  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   4464.6698   4909.0169  -444.3470 -0.0905 -1157.5039   276.4606      0.1730
+354  main_normal  6.0  1800  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.7164      0.6986     0.0178  0.0255    -0.0044     0.0481      0.4375
+355  main_normal  6.5  1800  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.7873      0.7933    -0.0060 -0.0076    -0.0156     0.0032      0.3203
+356  main_normal  7.0  1800  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.7875      0.7842     0.0033  0.0042    -0.0133     0.0230      0.6953
+357  main_stress  6.0  1800  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.3473      0.3834    -0.0362 -0.0944    -0.1065     0.0190      0.7531
+358  main_stress  6.5  1800  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.5867      0.5989    -0.0122 -0.0204    -0.0829     0.0541      0.5633
+359  main_stress  7.0  1800  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.6592      0.6352     0.0240  0.0378    -0.0236     0.0679      0.0755
+402  main_normal  6.0  1800  FEAT-SPATIAL  FEAT-FIFO        real_cost   1389.6667   1378.9167    10.7500  0.0078    -7.5021    31.1688      0.4692
+403  main_normal  6.5  1800  FEAT-SPATIAL  FEAT-FIFO        real_cost   5878.4167   5911.1667   -32.7500 -0.0055   -65.1792    -2.0833      0.0752
+404  main_normal  7.0  1800  FEAT-SPATIAL  FEAT-FIFO        real_cost   6870.8333   6901.0833   -30.2500 -0.0044  -116.1708    39.9167      0.2925
+405  main_stress  6.0  1800  FEAT-SPATIAL  FEAT-FIFO        real_cost   1734.2800   1749.4400   -15.1600 -0.0087   -47.0030    12.2450      0.9515
+406  main_stress  6.5  1800  FEAT-SPATIAL  FEAT-FIFO        real_cost   5122.5600   5171.4800   -48.9200 -0.0095  -165.9240    51.0430      0.5774
+407  main_stress  7.0  1800  FEAT-SPATIAL  FEAT-FIFO        real_cost   7678.4800   7865.5200  -187.0400 -0.0238  -382.5280    -5.3140      0.0596
+450  main_normal  6.0  3600  FEAT-SPATIAL  FEAT-FIFO  false_green_occ    591.2966    582.6447     8.6519  0.0148     0.0000    25.9558      1.0000
+451  main_normal  6.5  3600  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   1946.8447   2016.7294   -69.8847 -0.0347  -211.7606    26.8591      0.4961
+452  main_normal  7.0  3600  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   1998.9728   2062.9745   -64.0016 -0.0310  -248.7914    97.5242      0.9219
+453  main_stress  6.0  3600  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   1070.7983    987.5656    83.2327  0.0843   -64.8175   274.2794      0.4603
+454  main_stress  6.5  3600  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   2661.6863   2965.4441  -303.7578 -0.1024  -712.2529   107.6863      0.1913
+455  main_stress  7.0  3600  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   3510.0932   3863.8095  -353.7163 -0.0915  -856.5819    55.3398      0.2087
+498  main_normal  6.0  3600  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.7251      0.7259    -0.0008 -0.0011    -0.0025     0.0000      1.0000
+499  main_normal  6.5  3600  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.8030      0.7990     0.0040  0.0050    -0.0003     0.0090      0.1953
+500  main_normal  7.0  3600  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.7885      0.8009    -0.0123 -0.0154    -0.0393     0.0043      1.0000
+501  main_stress  6.0  3600  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.3764      0.4233    -0.0469 -0.1107    -0.1204     0.0169      0.1914
+502  main_stress  6.5  3600  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.6499      0.6378     0.0121  0.0189    -0.0241     0.0493      0.5016
+503  main_stress  7.0  3600  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.7086      0.6973     0.0113  0.0161    -0.0106     0.0333      0.2604
+546  main_normal  6.0  3600  FEAT-SPATIAL  FEAT-FIFO        real_cost   1340.5000   1346.5833    -6.0833 -0.0045   -13.2521    -0.2500      0.1133
+547  main_normal  6.5  3600  FEAT-SPATIAL  FEAT-FIFO        real_cost   5680.2500   5694.4167   -14.1667 -0.0025   -47.0833    13.0042      0.4556
+548  main_normal  7.0  3600  FEAT-SPATIAL  FEAT-FIFO        real_cost   6633.1667   6651.7500   -18.5833 -0.0028   -68.4250    13.6667      0.8501
+549  main_stress  6.0  3600  FEAT-SPATIAL  FEAT-FIFO        real_cost   1680.0000   1672.8400     7.1600  0.0043   -17.6010    31.5210      0.3757
+550  main_stress  6.5  3600  FEAT-SPATIAL  FEAT-FIFO        real_cost   4869.5600   4893.6400   -24.0800 -0.0049  -135.4830    89.4420      0.4575
+551  main_stress  7.0  3600  FEAT-SPATIAL  FEAT-FIFO        real_cost   7239.7600   7328.8000   -89.0400 -0.0121  -216.8140    22.8460      0.5424
+594  main_normal  6.0  7200  FEAT-SPATIAL  FEAT-FIFO  false_green_occ    590.2325    590.2325     0.0000  0.0000     0.0000     0.0000      1.0000
+595  main_normal  6.5  7200  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   1933.9799   1929.2264     4.7535  0.0025     0.0000    14.2604      1.0000
+596  main_normal  7.0  7200  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   1976.6127   1964.0618    12.5509  0.0064     0.0000    27.6419      0.2500
+597  main_stress  6.0  7200  FEAT-SPATIAL  FEAT-FIFO  false_green_occ    907.6248    906.7174     0.9074  0.0010   -91.9244    84.8587      0.6092
+598  main_stress  6.5  7200  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   2110.6396   2435.0866  -324.4470 -0.1332  -681.8327   -13.9472      0.0883
+599  main_stress  7.0  7200  FEAT-SPATIAL  FEAT-FIFO  false_green_occ   2996.5942   3020.6172   -24.0231 -0.0080  -240.7890   194.4014      0.8949
+642  main_normal  6.0  7200  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.7252      0.7252     0.0000  0.0000     0.0000     0.0000      1.0000
+643  main_normal  6.5  7200  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.8015      0.8017    -0.0002 -0.0002    -0.0005     0.0000      1.0000
+644  main_normal  7.0  7200  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.7902      0.7906    -0.0004 -0.0005    -0.0009     0.0000      0.2500
+645  main_stress  6.0  7200  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.4165      0.4712    -0.0547 -0.1160    -0.1241     0.0002      0.2486
+646  main_stress  6.5  7200  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.7137      0.6854     0.0283  0.0413     0.0020     0.0585      0.0883
+647  main_stress  7.0  7200  FEAT-SPATIAL  FEAT-FIFO      red_flagged      0.7490      0.7481     0.0009  0.0012    -0.0298     0.0286      0.9870
+690  main_normal  6.0  7200  FEAT-SPATIAL  FEAT-FIFO        real_cost   1334.0833   1334.2500    -0.1667 -0.0001    -0.5000     0.0000      1.0000
+691  main_normal  6.5  7200  FEAT-SPATIAL  FEAT-FIFO        real_cost   5635.0833   5636.3333    -1.2500 -0.0002    -3.5833     0.1667      0.3594
+692  main_normal  7.0  7200  FEAT-SPATIAL  FEAT-FIFO        real_cost   6550.7500   6546.8333     3.9167  0.0006    -5.2500    15.4167      0.3398
+693  main_stress  6.0  7200  FEAT-SPATIAL  FEAT-FIFO        real_cost   1618.5600   1622.3600    -3.8000 -0.0023   -22.6000    14.2400      0.8303
+694  main_stress  6.5  7200  FEAT-SPATIAL  FEAT-FIFO        real_cost   4619.2800   4664.9200   -45.6400 -0.0098  -125.1630    31.4040      0.1450
+695  main_stress  7.0  7200  FEAT-SPATIAL  FEAT-FIFO        real_cost   6895.3600   6973.0400   -77.6800 -0.0111  -197.8460    20.2510      0.4841
+
+== FEAT-VoI vs FEAT-PRIOR
+           suite  mag     t         a           b           metric      mean_a      mean_b       diff     rel      ci_lo      ci_hi  p_wilcoxon
+12   main_normal  6.0   300  FEAT-VoI  FEAT-PRIOR  false_green_occ    979.1228   1237.2191  -258.0963 -0.2086  -665.6858    84.3936      0.4609
+13   main_normal  6.5   300  FEAT-VoI  FEAT-PRIOR  false_green_occ   3799.7073   4742.3319  -942.6247 -0.1988 -1750.0081  -147.3533      0.0244
+14   main_normal  7.0   300  FEAT-VoI  FEAT-PRIOR  false_green_occ   3600.8827   4097.9912  -497.1084 -0.1213 -1282.9185   279.9961      0.1763
+15   main_stress  6.0   300  FEAT-VoI  FEAT-PRIOR  false_green_occ   2695.4543   2097.5809   597.8734  0.2850   -16.1573  1245.0307      0.0546
+16   main_stress  6.5   300  FEAT-VoI  FEAT-PRIOR  false_green_occ   9936.1884   8422.9128  1513.2755  0.1797 -1135.9493  4072.5378      0.0158
+17   main_stress  7.0   300  FEAT-VoI  FEAT-PRIOR  false_green_occ  12310.5561  10256.4137  2054.1424  0.2003  -685.4906  5274.7843      0.3382
+60   main_normal  6.0   300  FEAT-VoI  FEAT-PRIOR      red_flagged      0.4511      0.4563    -0.0052 -0.0114    -0.1346     0.1075      0.7422
+61   main_normal  6.5   300  FEAT-VoI  FEAT-PRIOR      red_flagged      0.6975      0.6765     0.0210  0.0311    -0.0383     0.0834      0.4131
+62   main_normal  7.0   300  FEAT-VoI  FEAT-PRIOR      red_flagged      0.6979      0.6670     0.0309  0.0463    -0.0170     0.0967      0.5771
+63   main_stress  6.0   300  FEAT-VoI  FEAT-PRIOR      red_flagged      0.0801      0.2086    -0.1285 -0.6159    -0.2293    -0.0319      0.0253
+64   main_stress  6.5   300  FEAT-VoI  FEAT-PRIOR      red_flagged      0.3021      0.4521    -0.1500 -0.3317    -0.2270    -0.0789      0.0006
+65   main_stress  7.0   300  FEAT-VoI  FEAT-PRIOR      red_flagged      0.3873      0.4378    -0.0505 -0.1155    -0.1282     0.0244      0.1485
+108  main_normal  6.0   300  FEAT-VoI  FEAT-PRIOR        real_cost   1532.8333   1526.7500     6.0833  0.0040   -43.7500    51.0833      0.8477
+109  main_normal  6.5   300  FEAT-VoI  FEAT-PRIOR        real_cost   6881.0833   6986.8333  -105.7500 -0.0151  -431.5896   134.0063      0.9697
+110  main_normal  7.0   300  FEAT-VoI  FEAT-PRIOR        real_cost   7934.6667   7989.6667   -55.0000 -0.0069  -386.5896   159.7688      0.6221
+111  main_stress  6.0   300  FEAT-VoI  FEAT-PRIOR        real_cost   1964.6400   1918.5200    46.1200  0.0240   -52.5610   139.2100      0.0999
+112  main_stress  6.5   300  FEAT-VoI  FEAT-PRIOR        real_cost   6721.0000   6434.9600   286.0400  0.0445   -93.4040   728.3060      0.0552
+113  main_stress  7.0   300  FEAT-VoI  FEAT-PRIOR        real_cost   9819.7600   9033.0400   786.7200  0.0871   144.0930  1623.2100      0.0422
+156  main_normal  6.0   600  FEAT-VoI  FEAT-PRIOR  false_green_occ    712.1833    869.2017  -157.0183 -0.1806  -327.3999   -22.3676      0.1094
+157  main_normal  6.5   600  FEAT-VoI  FEAT-PRIOR  false_green_occ   2897.6681   3406.8843  -509.2162 -0.1495 -1183.6718   297.9665      0.0537
+158  main_normal  7.0   600  FEAT-VoI  FEAT-PRIOR  false_green_occ   2552.8740   3023.9983  -471.1243 -0.1558 -1108.1137    88.8909      0.1230
+159  main_stress  6.0   600  FEAT-VoI  FEAT-PRIOR  false_green_occ   1507.0913   1673.0326  -165.9413 -0.0992  -601.2591   203.5644      0.3088
+160  main_stress  6.5   600  FEAT-VoI  FEAT-PRIOR  false_green_occ   4765.0224   5660.2099  -895.1875 -0.1582 -2688.7035   646.3009      0.6612
+161  main_stress  7.0   600  FEAT-VoI  FEAT-PRIOR  false_green_occ   6811.4864   8889.0197 -2077.5333 -0.2337 -3872.3353  -465.0844      0.0061
+204  main_normal  6.0   600  FEAT-VoI  FEAT-PRIOR      red_flagged      0.6446      0.5895     0.0551  0.0934     0.0077     0.1109      0.0781
+205  main_normal  6.5   600  FEAT-VoI  FEAT-PRIOR      red_flagged      0.7542      0.7459     0.0083  0.0112    -0.0192     0.0320      0.3652
+206  main_normal  7.0   600  FEAT-VoI  FEAT-PRIOR      red_flagged      0.7632      0.7361     0.0271  0.0368    -0.0077     0.0646      0.2783
+207  main_stress  6.0   600  FEAT-VoI  FEAT-PRIOR      red_flagged      0.3322      0.2572     0.0750  0.2914    -0.0257     0.1791      0.1555
+208  main_stress  6.5   600  FEAT-VoI  FEAT-PRIOR      red_flagged      0.5135      0.5006     0.0129  0.0258    -0.0473     0.0732      0.6012
+209  main_stress  7.0   600  FEAT-VoI  FEAT-PRIOR      red_flagged      0.5744      0.4983     0.0761  0.1527     0.0259     0.1351      0.0119
+252  main_normal  6.0   600  FEAT-VoI  FEAT-PRIOR        real_cost   1461.0833   1453.2500     7.8333  0.0054   -12.5833    27.4167      0.4141
+253  main_normal  6.5   600  FEAT-VoI  FEAT-PRIOR        real_cost   6330.8333   6494.7500  -163.9167 -0.0252  -441.6792    48.0167      0.3013
+254  main_normal  7.0   600  FEAT-VoI  FEAT-PRIOR        real_cost   7469.2500   7344.0000   125.2500  0.0171   -20.5021   362.9396      0.4697
+255  main_stress  6.0   600  FEAT-VoI  FEAT-PRIOR        real_cost   1849.6800   1803.1200    46.5600  0.0258   -23.4130   116.4430      0.0777
+256  main_stress  6.5   600  FEAT-VoI  FEAT-PRIOR        real_cost   5437.0400   5961.3600  -524.3200 -0.0880 -1007.4970  -129.7980      0.0593
+257  main_stress  7.0   600  FEAT-VoI  FEAT-PRIOR        real_cost   8445.0400   8422.3200    22.7200  0.0027  -174.0810   221.4120      0.5539
+300  main_normal  6.0  1800  FEAT-VoI  FEAT-PRIOR  false_green_occ    593.0586    619.4010   -26.3424 -0.0425  -105.1997    38.2699      0.6250
+301  main_normal  6.5  1800  FEAT-VoI  FEAT-PRIOR  false_green_occ   1982.0304   2227.6068  -245.5764 -0.1102  -489.9548   -20.9956      0.1055
+302  main_normal  7.0  1800  FEAT-VoI  FEAT-PRIOR  false_green_occ   2095.6203   2108.7291   -13.1088 -0.0062  -232.7817   220.6474      0.9102
+303  main_stress  6.0  1800  FEAT-VoI  FEAT-PRIOR  false_green_occ   1091.9969   1291.9814  -199.9844 -0.1548  -412.9572    -6.9261      0.0703
+304  main_stress  6.5  1800  FEAT-VoI  FEAT-PRIOR  false_green_occ   3085.8474   4183.3658 -1097.5184 -0.2624 -2013.7027  -299.9404      0.0240
+305  main_stress  7.0  1800  FEAT-VoI  FEAT-PRIOR  false_green_occ   4017.1883   5873.3815 -1856.1932 -0.3160 -2917.2759  -838.3042      0.0006
+348  main_normal  6.0  1800  FEAT-VoI  FEAT-PRIOR      red_flagged      0.7258      0.7260    -0.0002 -0.0002    -0.0168     0.0124      0.8125
+349  main_normal  6.5  1800  FEAT-VoI  FEAT-PRIOR      red_flagged      0.8052      0.7837     0.0216  0.0275     0.0029     0.0490      0.0840
+350  main_normal  7.0  1800  FEAT-VoI  FEAT-PRIOR      red_flagged      0.7968      0.7944     0.0023  0.0029    -0.0225     0.0337      0.9102
+351  main_stress  6.0  1800  FEAT-VoI  FEAT-PRIOR      red_flagged      0.4052      0.3544     0.0508  0.1434    -0.0151     0.1269      0.2553
+352  main_stress  6.5  1800  FEAT-VoI  FEAT-PRIOR      red_flagged      0.6391      0.5676     0.0714  0.1258     0.0272     0.1188      0.0119
+353  main_stress  7.0  1800  FEAT-VoI  FEAT-PRIOR      red_flagged      0.7122      0.6349     0.0773  0.1217     0.0129     0.1484      0.0034
+396  main_normal  6.0  1800  FEAT-VoI  FEAT-PRIOR        real_cost   1356.6667   1358.0833    -1.4167 -0.0010   -14.2521     9.5854      0.6211
+397  main_normal  6.5  1800  FEAT-VoI  FEAT-PRIOR        real_cost   5794.2500   5776.6667    17.5833  0.0030   -35.3333    70.8375      0.7002
+398  main_normal  7.0  1800  FEAT-VoI  FEAT-PRIOR        real_cost   6799.5000   6765.5000    34.0000  0.0050   -16.1667    84.2542      0.1440
+399  main_stress  6.0  1800  FEAT-VoI  FEAT-PRIOR        real_cost   1694.1200   1715.4800   -21.3600 -0.0125   -67.0840    19.3610      0.9430
+400  main_stress  6.5  1800  FEAT-VoI  FEAT-PRIOR        real_cost   4954.3600   5172.6400  -218.2800 -0.0422  -419.0810   -65.3710      0.0140
+401  main_stress  7.0  1800  FEAT-VoI  FEAT-PRIOR        real_cost   7522.3600   7839.1600  -316.8000 -0.0404  -467.0100  -181.3990      0.0001
+444  main_normal  6.0  3600  FEAT-VoI  FEAT-PRIOR  false_green_occ    584.9165    598.8087   -13.8922 -0.0232   -39.5867     0.0000      0.5000
+445  main_normal  6.5  3600  FEAT-VoI  FEAT-PRIOR  false_green_occ   1933.5227   1978.4613   -44.9386 -0.0227   -75.7396   -15.7775      0.0156
+446  main_normal  7.0  3600  FEAT-VoI  FEAT-PRIOR  false_green_occ   2006.3681   2033.4020   -27.0339 -0.0133   -87.4080    34.6673      0.4688
+447  main_stress  6.0  3600  FEAT-VoI  FEAT-PRIOR  false_green_occ    861.7019    974.1059  -112.4039 -0.1154  -248.8949     4.3180      0.1159
+448  main_stress  6.5  3600  FEAT-VoI  FEAT-PRIOR  false_green_occ   2226.3890   3230.1221 -1003.7331 -0.3107 -1747.3504  -332.0717      0.0156
+449  main_stress  7.0  3600  FEAT-VoI  FEAT-PRIOR  false_green_occ   3208.7092   4080.2073  -871.4981 -0.2136 -1527.7300  -322.5784      0.0129
+492  main_normal  6.0  3600  FEAT-VoI  FEAT-PRIOR      red_flagged      0.7244      0.7233     0.0011  0.0015     0.0000     0.0032      1.0000
+493  main_normal  6.5  3600  FEAT-VoI  FEAT-PRIOR      red_flagged      0.8065      0.8052     0.0013  0.0016     0.0002     0.0025      0.0625
+494  main_normal  7.0  3600  FEAT-VoI  FEAT-PRIOR      red_flagged      0.7893      0.7894    -0.0001 -0.0001    -0.0027     0.0021      0.9375
+495  main_stress  6.0  3600  FEAT-VoI  FEAT-PRIOR      red_flagged      0.4705      0.4187     0.0518  0.1237     0.0031     0.1142      0.1823
+496  main_stress  6.5  3600  FEAT-VoI  FEAT-PRIOR      red_flagged      0.6967      0.6464     0.0503  0.0779     0.0141     0.0929      0.0169
+497  main_stress  7.0  3600  FEAT-VoI  FEAT-PRIOR      red_flagged      0.7596      0.6943     0.0653  0.0941     0.0126     0.1269      0.0056
+540  main_normal  6.0  3600  FEAT-VoI  FEAT-PRIOR        real_cost   1334.1667   1336.3333    -2.1667 -0.0016    -5.5000     0.7500      0.2344
+541  main_normal  6.5  3600  FEAT-VoI  FEAT-PRIOR        real_cost   5655.6667   5653.3333     2.3333  0.0004   -10.0833    15.0000      0.6465
+542  main_normal  7.0  3600  FEAT-VoI  FEAT-PRIOR        real_cost   6612.0833   6594.2500    17.8333  0.0027    -1.8354    42.7521      0.1523
+543  main_stress  6.0  3600  FEAT-VoI  FEAT-PRIOR        real_cost   1621.2400   1631.0000    -9.7600 -0.0060   -34.3210    12.2410      0.6728
+544  main_stress  6.5  3600  FEAT-VoI  FEAT-PRIOR        real_cost   4729.0800   4890.3200  -161.2400 -0.0330  -374.9330    -4.4770      0.0310
+545  main_stress  7.0  3600  FEAT-VoI  FEAT-PRIOR        real_cost   7117.2400   7372.4400  -255.2000 -0.0346  -383.7220  -136.0740      0.0016
+588  main_normal  6.0  7200  FEAT-VoI  FEAT-PRIOR  false_green_occ    590.2325    590.2325     0.0000  0.0000     0.0000     0.0000      1.0000
+589  main_normal  6.5  7200  FEAT-VoI  FEAT-PRIOR  false_green_occ   1934.1102   1930.8583     3.2518  0.0017     0.0000     9.7555      1.0000
+590  main_normal  7.0  7200  FEAT-VoI  FEAT-PRIOR  false_green_occ   1968.6320   1957.1978    11.4342  0.0058     0.0000    27.1983      0.2500
+591  main_stress  6.0  7200  FEAT-VoI  FEAT-PRIOR  false_green_occ    779.6727    854.1336   -74.4609 -0.0872  -234.0123    52.1807      0.2560
+592  main_stress  6.5  7200  FEAT-VoI  FEAT-PRIOR  false_green_occ   1711.4266   2585.1656  -873.7390 -0.3380 -1518.3381  -359.3475      0.0106
+593  main_stress  7.0  7200  FEAT-VoI  FEAT-PRIOR  false_green_occ   2799.4274   3132.3801  -332.9527 -0.1063  -664.9950   -38.1747      0.0244
+636  main_normal  6.0  7200  FEAT-VoI  FEAT-PRIOR      red_flagged      0.7252      0.7252     0.0000  0.0000     0.0000     0.0000      1.0000
+637  main_normal  6.5  7200  FEAT-VoI  FEAT-PRIOR      red_flagged      0.8014      0.8016    -0.0002 -0.0002    -0.0006     0.0000      1.0000
+638  main_normal  7.0  7200  FEAT-VoI  FEAT-PRIOR      red_flagged      0.7902      0.7907    -0.0004 -0.0006    -0.0011     0.0000      0.2500
+639  main_stress  6.0  7200  FEAT-VoI  FEAT-PRIOR      red_flagged      0.5331      0.4498     0.0833  0.1852     0.0253     0.1527      0.0330
+640  main_stress  6.5  7200  FEAT-VoI  FEAT-PRIOR      red_flagged      0.7242      0.6915     0.0327  0.0472     0.0116     0.0558      0.0080
+641  main_stress  7.0  7200  FEAT-VoI  FEAT-PRIOR      red_flagged      0.7987      0.7470     0.0517  0.0692     0.0140     0.0997      0.0003
+684  main_normal  6.0  7200  FEAT-VoI  FEAT-PRIOR        real_cost   1334.3333   1334.2500     0.0833  0.0001     0.0000     0.2500      1.0000
+685  main_normal  6.5  7200  FEAT-VoI  FEAT-PRIOR        real_cost   5639.7500   5633.9167     5.8333  0.0010     0.2500    14.9167      0.0625
+686  main_normal  7.0  7200  FEAT-VoI  FEAT-PRIOR        real_cost   6544.9167   6542.0000     2.9167  0.0004     0.0000     8.0833      0.2500
+687  main_stress  6.0  7200  FEAT-VoI  FEAT-PRIOR        real_cost   1566.0400   1574.6000    -8.5600 -0.0054   -31.6010    14.2020      0.2355
+688  main_stress  6.5  7200  FEAT-VoI  FEAT-PRIOR        real_cost   4473.8800   4663.4400  -189.5600 -0.0406  -325.6800   -80.2760      0.0008
+689  main_stress  7.0  7200  FEAT-VoI  FEAT-PRIOR        real_cost   6720.1200   6890.2800  -170.1600 -0.0247  -253.8040   -98.7100      0.0001
+
+== primary endpoints (Holm)
+          metric     t      diff     rel  p_wilcoxon  p_holm
+341  red_flagged  1800    0.0769  0.1211      0.0004  0.0009
+389    real_cost  1800 -343.1600 -0.0436      0.0001  0.0004
+485  red_flagged  3600    0.0623  0.0893      0.0012  0.0012
+533    real_cost  3600 -211.5600 -0.0289      0.0000  0.0000
+
+== VoI vs spatial, same family (Holm)
+          metric     t     diff     rel  p_wilcoxon  p_holm
+347  red_flagged  1800    0.053  0.0803      0.0814  0.0814
+395    real_cost  1800 -156.120 -0.0203      0.0042  0.0167
+491  red_flagged  3600    0.051  0.0720      0.0119  0.0239
+539    real_cost  3600 -122.520 -0.0169      0.0051  0.0167
+
+== false-green occupants avoided per event (VoI vs random / spatial), blackout
+FEAT-FIFO
+     mag     t   mean_a   mean_b    diff   ci_lo   ci_hi  p_wilcoxon
+3    6.0   300   2695.5   2641.1    54.4  -615.2   698.5         1.0
+4    6.5   300   9936.2   8581.4  1354.8 -1283.8  5079.7         0.7
+5    7.0   300  12310.6  11920.4   390.1 -1336.3  2336.2         1.0
+147  6.0   600   1507.1   1776.5  -269.4  -521.5   -61.0         0.0
+148  6.5   600   4765.0   5024.2  -259.2 -1088.4   436.8         0.9
+149  7.0   600   6811.5   8375.6 -1564.1 -2739.0  -381.9         0.0
+291  6.0  1800   1092.0   1121.0   -29.0  -182.0   138.3         0.6
+292  6.5  1800   3085.8   3761.0  -675.1 -1366.6   -69.3         0.1
+293  7.0  1800   4017.2   4909.0  -891.8 -1419.4  -398.2         0.0
+435  6.0  3600    861.7    987.6  -125.9  -290.6    21.7         0.2
+436  6.5  3600   2226.4   2965.4  -739.1 -1453.5    52.9         0.0
+437  7.0  3600   3208.7   3863.8  -655.1  -946.4  -391.1         0.0
+579  6.0  7200    779.7    906.7  -127.0  -269.2   -13.7         0.0
+580  6.5  7200   1711.4   2435.1  -723.7 -1222.0  -309.0         0.0
+581  7.0  7200   2799.4   3020.6  -221.2  -402.3   -36.4         0.0
+FEAT-SPATIAL
+     mag     t   mean_a   mean_b    diff   ci_lo   ci_hi  p_wilcoxon
+9    6.0   300   2695.5   3118.7  -423.3 -1474.5   378.2         0.7
+10   6.5   300   9936.2   7998.5  1937.7 -1457.7  6107.3         0.9
+11   7.0   300  12310.6  13195.0  -884.5 -3525.3  1032.9         0.8
+153  6.0   600   1507.1   1614.9  -107.9  -431.8   213.8         0.2
+154  6.5   600   4765.0   5634.1  -869.1 -2022.1   270.5         0.1
+155  7.0   600   6811.5   7901.1 -1089.6 -2096.8  -126.1         0.1
+297  6.0  1800   1092.0   1208.4  -116.4  -291.8    62.7         0.1
+298  6.5  1800   3085.8   3211.2  -125.3  -610.8   350.2         0.8
+299  7.0  1800   4017.2   4464.7  -447.5 -1220.0   291.6         0.0
+441  6.0  3600    861.7   1070.8  -209.1  -436.9   -46.2         0.0
+442  6.5  3600   2226.4   2661.7  -435.3 -1097.5   223.7         0.1
+443  7.0  3600   3208.7   3510.1  -301.4  -630.3    76.6         0.0
+585  6.0  7200    779.7    907.6  -128.0  -230.4   -32.8         0.0
+586  6.5  7200   1711.4   2110.6  -399.2  -992.4    15.4         0.1
+587  7.0  7200   2799.4   2996.6  -197.2  -422.1    -6.2         0.1
+features vs raw occupants:
+           suite  mag     t     mean_a     mean_b       diff    rel  p_wilcoxon
+24   main_normal  6.0   300   1134.380   1373.049   -238.669 -0.174       0.078
+25   main_normal  6.5   300   4082.322   7576.366  -3494.044 -0.461       0.002
+26   main_normal  7.0   300   4295.984   8119.352  -3823.368 -0.471       0.005
+27   main_stress  6.0   300   2641.092   3316.290   -675.197 -0.204       0.018
+28   main_stress  6.5   300   8581.412  23760.702 -15179.289 -0.639       0.002
+29   main_stress  7.0   300  11920.421  25242.975 -13322.554 -0.528       0.000
+168  main_normal  6.0   600    866.704   1306.785   -440.081 -0.337       0.098
+169  main_normal  6.5   600   2867.111   5430.213  -2563.102 -0.472       0.007
+170  main_normal  7.0   600   3349.850   5900.770  -2550.920 -0.432       0.001
+171  main_stress  6.0   600   1776.492   2957.764  -1181.273 -0.399       0.023
+172  main_stress  6.5   600   5024.198  10728.260  -5704.061 -0.532       0.002
+173  main_stress  7.0   600   8375.563  19362.234 -10986.671 -0.567       0.002
+312  main_normal  6.0  1800    745.790    925.497   -179.706 -0.194       0.195
+313  main_normal  6.5  1800   2013.495   3692.980  -1679.484 -0.455       0.002
+314  main_normal  7.0  1800   2245.292   2984.622   -739.330 -0.248       0.009
+315  main_stress  6.0  1800   1120.983   2269.445  -1148.462 -0.506       0.000
+316  main_stress  6.5  1800   3760.951   8670.297  -4909.346 -0.566       0.000
+317  main_stress  7.0  1800   4909.017  13288.455  -8379.438 -0.631       0.000
+456  main_normal  6.0  3600    582.645    776.512   -193.867 -0.250       0.109
+457  main_normal  6.5  3600   2016.729   3248.310  -1231.580 -0.379       0.001
+458  main_normal  7.0  3600   2062.974   2692.749   -629.774 -0.234       0.001
+459  main_stress  6.0  3600    987.566   2054.112  -1066.546 -0.519       0.001
+460  main_stress  6.5  3600   2965.444   7293.865  -4328.421 -0.593       0.000
+461  main_stress  7.0  3600   3863.809  10080.153  -6216.344 -0.617       0.000
+600  main_normal  6.0  7200    590.233    615.909    -25.676 -0.042       0.312
+601  main_normal  6.5  7200   1929.226   2290.721   -361.495 -0.158       0.105
+602  main_normal  7.0  7200   1964.062   2207.330   -243.269 -0.110       0.027
+603  main_stress  6.0  7200    906.717   2061.499  -1154.781 -0.560       0.000
+604  main_stress  6.5  7200   2435.087   6321.538  -3886.452 -0.615       0.000
+605  main_stress  7.0  7200   3020.617   9503.319  -6482.701 -0.682       0.000
+
+== VoI update time (ms): mean of per-realisation means 341.0 max 1666.4
+
+== sensitivity (M7 blackout, 60 min unless noted)
+
+-- FEAT-VoI vs FEAT-FIFO
+     grants  p_inst_mid   vs30  p_code_mid   s_m  p_backhaul  cost_rg     t         a          b           metric      mean_b       diff     rel  p_wilcoxon
+0       0.2        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ  19832.4552 -3352.2799 -0.1690      0.7002
+1       0.5        0.15  360.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ  12002.5369 -2650.5060 -0.2208      0.0269
+2       0.5        0.15  560.0        0.25  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ   8484.5150  1491.1755  0.1758      0.2661
+3       0.5        0.15  560.0        0.45  0.15         0.0      5.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ  16039.8545 -5754.0566 -0.3587      0.0269
+4       0.5        0.15  560.0        0.45  0.15         0.0     20.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ   4553.5119  -808.9319 -0.1777      0.1748
+5       0.5        0.15  560.0        0.45  0.15         0.3     10.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ   8462.5617  1977.3675  0.2337      0.5771
+6       0.5        0.15  560.0        0.45  0.30         0.0     10.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ   8859.1643 -1502.7201 -0.1696      0.6377
+7       0.5        0.15  560.0        0.65  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ   7557.6281  -298.7385 -0.0395      0.7910
+8       0.5        0.50  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ  11833.6840 -2636.2719 -0.2228      0.3652
+9       0.5        0.15  760.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ   3002.1821  2013.8179  0.6708      0.1562
+10      2.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ   4567.2492 -1040.7162 -0.2279      0.0923
+11      5.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO  false_green_occ   2480.5596  -230.3559 -0.0929      0.4238
+48      0.2        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.4985     0.1205  0.2417      0.2783
+49      0.5        0.15  360.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.7397     0.0771  0.1042      0.0005
+50      0.5        0.15  560.0        0.25  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.6100    -0.0412 -0.0676      0.2036
+51      0.5        0.15  560.0        0.45  0.15         0.0      5.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.5208     0.1315  0.2525      0.0068
+52      0.5        0.15  560.0        0.45  0.15         0.0     20.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.6342     0.0157  0.0248      0.5771
+53      0.5        0.15  560.0        0.45  0.15         0.3     10.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.5376     0.0241  0.0449      0.6377
+54      0.5        0.15  560.0        0.45  0.30         0.0     10.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.6132    -0.0152 -0.0248      0.8984
+55      0.5        0.15  560.0        0.65  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.7440    -0.0626 -0.0842      0.6772
+56      0.5        0.50  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.6969     0.0319  0.0457      0.2783
+57      0.5        0.15  760.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.3530    -0.0839 -0.2377      0.0469
+58      2.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.7366     0.0304  0.0413      0.0674
+59      5.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO      red_flagged      0.7089     0.0923  0.1302      0.0771
+96      0.2        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO        real_cost  15734.9167  -405.5833 -0.0258      0.8501
+97      0.5        0.15  360.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO        real_cost  21555.2500  -907.5000 -0.0421      0.1099
+98      0.5        0.15  560.0        0.25  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO        real_cost   9645.9167   234.6667  0.0243      0.1294
+99      0.5        0.15  560.0        0.45  0.15         0.0      5.0   600  FEAT-VoI  FEAT-FIFO        real_cost  11811.0833  -136.2500 -0.0115      0.6772
+100     0.5        0.15  560.0        0.45  0.15         0.0     20.0   600  FEAT-VoI  FEAT-FIFO        real_cost   8936.2500  -224.6667 -0.0251      0.9097
+101     0.5        0.15  560.0        0.45  0.15         0.3     10.0   600  FEAT-VoI  FEAT-FIFO        real_cost  11623.5000   215.5000  0.0185      0.1763
+102     0.5        0.15  560.0        0.45  0.30         0.0     10.0   600  FEAT-VoI  FEAT-FIFO        real_cost   9126.5000   188.7500  0.0207      0.2036
+103     0.5        0.15  560.0        0.65  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO        real_cost  10858.1667  -103.8333 -0.0096      0.8501
+104     0.5        0.50  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO        real_cost  13128.3333 -1029.0833 -0.0784      0.1294
+105     0.5        0.15  760.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO        real_cost   3870.5000    17.7500  0.0046      0.4521
+106     2.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO        real_cost   6775.6667  -247.4167 -0.0365      0.0342
+107     5.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-FIFO        real_cost   5985.0833  -109.5000 -0.0183      0.0771
+144     0.2        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ  10451.5126 -2543.6935 -0.2434      0.0640
+145     0.5        0.15  360.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   7278.4776 -1567.5373 -0.2154      0.0161
+146     0.5        0.15  560.0        0.25  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   5477.9450  -802.3769 -0.1465      0.2661
+147     0.5        0.15  560.0        0.45  0.15         0.0      5.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   7908.3659 -2582.5646 -0.3266      0.0005
+148     0.5        0.15  560.0        0.45  0.15         0.0     20.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   3132.2361  -570.5771 -0.1822      0.2061
+149     0.5        0.15  560.0        0.45  0.15         0.3     10.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   5732.0050   -54.9253 -0.0096      0.7002
+150     0.5        0.15  560.0        0.45  0.30         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   5665.3783 -1600.3443 -0.2825      0.0068
+151     0.5        0.15  560.0        0.65  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   5291.3619  -702.8923 -0.1328      0.5186
+152     0.5        0.50  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   6766.6992 -1535.1552 -0.2269      0.0161
+153     0.5        0.15  760.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   2071.3632    20.5024  0.0099      0.8203
+154     2.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   2687.4127  -406.4008 -0.1512      0.0269
+155     5.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO  false_green_occ   1597.7811   219.5275  0.1374      0.0771
+192     0.2        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.6714     0.0721  0.1073      0.2661
+193     0.5        0.15  360.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.8360     0.0295  0.0353      0.0923
+194     0.5        0.15  560.0        0.25  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.7393     0.0186  0.0251      0.3013
+195     0.5        0.15  560.0        0.45  0.15         0.0      5.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.6892     0.1233  0.1790      0.0005
+196     0.5        0.15  560.0        0.45  0.15         0.0     20.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.7136     0.0481  0.0674      0.0322
+197     0.5        0.15  560.0        0.45  0.15         0.3     10.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.6544     0.0360  0.0551      0.1016
+198     0.5        0.15  560.0        0.45  0.30         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.7019     0.0247  0.0352      0.0322
+199     0.5        0.15  560.0        0.65  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.8148    -0.0404 -0.0496      0.9097
+200     0.5        0.50  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.7708     0.0546  0.0709      0.0093
+201     0.5        0.15  760.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.4587     0.0048  0.0105      0.5703
+202     2.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.8060     0.0192  0.0238      0.0322
+203     5.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO      red_flagged      0.8382    -0.0056 -0.0067      0.2754
+240     0.2        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO        real_cost  13531.0000  -319.6667 -0.0236      0.2578
+241     0.5        0.15  360.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO        real_cost  18984.4167  -600.5833 -0.0316      0.0049
+242     0.5        0.15  560.0        0.25  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO        real_cost   8740.5833  -355.0833 -0.0406      0.0034
+243     0.5        0.15  560.0        0.45  0.15         0.0      5.0  1800  FEAT-VoI  FEAT-FIFO        real_cost  10753.3333  -453.4167 -0.0422      0.0010
+244     0.5        0.15  560.0        0.45  0.15         0.0     20.0  1800  FEAT-VoI  FEAT-FIFO        real_cost   7981.5000  -331.3333 -0.0415      0.0425
+245     0.5        0.15  560.0        0.45  0.15         0.3     10.0  1800  FEAT-VoI  FEAT-FIFO        real_cost  10674.9167  -364.5833 -0.0342      0.1016
+246     0.5        0.15  560.0        0.45  0.30         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO        real_cost   8309.5833  -143.5000 -0.0173      0.0312
+247     0.5        0.15  560.0        0.65  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO        real_cost   9766.5833  -162.8333 -0.0167      0.3394
+248     0.5        0.50  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO        real_cost  11458.2500  -781.5833 -0.0682      0.0522
+249     0.5        0.15  760.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO        real_cost   3417.4167   -94.0833 -0.0275      0.0068
+250     2.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO        real_cost   6145.9167  -191.1667 -0.0311      0.0005
+251     5.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-FIFO        real_cost   5542.2500   -42.9167 -0.0077      0.0342
+288     0.2        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   6457.6120  -825.6320 -0.1279      0.3013
+289     0.5        0.15  360.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   5503.3401  -708.9864 -0.1288      0.5186
+290     0.5        0.15  560.0        0.25  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   3690.0507  -626.9283 -0.1699      0.0322
+291     0.5        0.15  560.0        0.45  0.15         0.0      5.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   5626.8456 -1375.2999 -0.2444      0.0005
+292     0.5        0.15  560.0        0.45  0.15         0.0     20.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   2276.6242   -49.9524 -0.0219      0.9658
+293     0.5        0.15  560.0        0.45  0.15         0.3     10.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   4575.8229  -561.9761 -0.1228      0.1748
+294     0.5        0.15  560.0        0.45  0.30         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   4355.3765  -778.1807 -0.1787      0.0537
+295     0.5        0.15  560.0        0.65  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   3954.5718  -353.1731 -0.0893      0.2036
+296     0.5        0.50  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   4660.9836  -700.7484 -0.1503      0.1099
+297     0.5        0.15  760.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   1851.4363  -482.8182 -0.2608      0.0371
+298     2.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   2193.8093  -116.0825 -0.0529      0.0674
+299     5.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO  false_green_occ   1652.7154   -35.0767 -0.0212      0.2188
+336     0.2        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.7640     0.0416  0.0544      0.3013
+337     0.5        0.15  360.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.8724     0.0300  0.0344      0.2334
+338     0.5        0.15  560.0        0.25  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.7869     0.0280  0.0356      0.0068
+339     0.5        0.15  560.0        0.45  0.15         0.0      5.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.7556     0.0778  0.1030      0.0015
+340     0.5        0.15  560.0        0.45  0.15         0.0     20.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.7724     0.0228  0.0295      1.0000
+341     0.5        0.15  560.0        0.45  0.15         0.3     10.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.6987     0.0331  0.0474      0.7646
+342     0.5        0.15  560.0        0.45  0.30         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.7294     0.0218  0.0299      0.0547
+343     0.5        0.15  560.0        0.65  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.8471    -0.0298 -0.0351      0.8984
+344     0.5        0.50  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.8222     0.0279  0.0340      0.0923
+345     0.5        0.15  760.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.4841     0.1052  0.2172      0.0645
+346     2.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.8292     0.0057  0.0068      0.1289
+347     5.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO      red_flagged      0.8387     0.0045  0.0054      0.2188
+384     0.2        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO        real_cost  12663.3333  -556.1667 -0.0439      0.0034
+385     0.5        0.15  360.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO        real_cost  17791.2500  -396.5833 -0.0223      0.0210
+386     0.5        0.15  560.0        0.25  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO        real_cost   8242.4167  -372.2500 -0.0452      0.0005
+387     0.5        0.15  560.0        0.45  0.15         0.0      5.0  3600  FEAT-VoI  FEAT-FIFO        real_cost  10107.9167  -301.1667 -0.0298      0.0015
+388     0.5        0.15  560.0        0.45  0.15         0.0     20.0  3600  FEAT-VoI  FEAT-FIFO        real_cost   7347.4167   -77.6667 -0.0106      0.7334
+389     0.5        0.15  560.0        0.45  0.15         0.3     10.0  3600  FEAT-VoI  FEAT-FIFO        real_cost  10175.6667  -363.5000 -0.0357      0.0049
+390     0.5        0.15  560.0        0.45  0.30         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO        real_cost   7880.6667  -200.9167 -0.0255      0.0068
+391     0.5        0.15  560.0        0.65  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO        real_cost   9207.0833  -165.3333 -0.0180      0.0923
+392     0.5        0.50  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO        real_cost  10657.5000  -520.5833 -0.0488      0.0342
+393     0.5        0.15  760.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO        real_cost   3183.8333  -126.1667 -0.0396      0.0010
+394     2.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO        real_cost   5912.5000  -106.5833 -0.0180      0.0005
+395     5.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-FIFO        real_cost   5384.2500   -25.0833 -0.0047      0.0098
+432     0.2        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   4864.8065  -636.2477 -0.1308      0.2661
+433     0.5        0.15  360.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   4218.8508  -391.6581 -0.0928      0.1099
+434     0.5        0.15  560.0        0.25  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   2839.6820  -404.6123 -0.1425      0.0034
+435     0.5        0.15  560.0        0.45  0.15         0.0      5.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   4485.8901  -457.4516 -0.1020      0.1099
+436     0.5        0.15  560.0        0.45  0.15         0.0     20.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   2112.9838  -317.4512 -0.1502      0.0322
+437     0.5        0.15  560.0        0.45  0.15         0.3     10.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   3761.4165  -516.6291 -0.1373      0.0420
+438     0.5        0.15  560.0        0.45  0.30         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   3117.3232    34.8176  0.0112      0.7334
+439     0.5        0.15  560.0        0.65  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   3292.4707  -551.3094 -0.1674      0.0425
+440     0.5        0.50  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   3564.3764  -353.6955 -0.0992      0.2661
+441     0.5        0.15  760.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   1467.3939  -381.8256 -0.2602      0.0781
+442     2.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   2052.4890  -105.3396 -0.0513      0.2754
+443     5.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO  false_green_occ   1637.1052   -18.8778 -0.0115      1.0000
+480     0.2        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.8045     0.0456  0.0566      0.0122
+481     0.5        0.15  360.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.8992     0.0201  0.0223      0.0522
+482     0.5        0.15  560.0        0.25  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.8141     0.0466  0.0573      0.0210
+483     0.5        0.15  560.0        0.45  0.15         0.0      5.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.7916     0.0463  0.0584      0.0522
+484     0.5        0.15  560.0        0.45  0.15         0.0     20.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.7800     0.0162  0.0207      0.0635
+485     0.5        0.15  560.0        0.45  0.15         0.3     10.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.7526     0.0150  0.0199      0.1602
+486     0.5        0.15  560.0        0.45  0.30         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.7742     0.0384  0.0496      0.5693
+487     0.5        0.15  560.0        0.65  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.8686     0.0052  0.0060      0.3652
+488     0.5        0.50  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.8416     0.0543  0.0645      0.0342
+489     0.5        0.15  760.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.5729     0.0603  0.1053      0.0547
+490     2.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.8419    -0.0019 -0.0022      0.8203
+491     5.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO      red_flagged      0.8434     0.0008  0.0009      1.0000
+528     0.2        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO        real_cost  11888.9167  -310.8333 -0.0261      0.0049
+529     0.5        0.15  360.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO        real_cost  16879.2500  -314.2500 -0.0186      0.0210
+530     0.5        0.15  560.0        0.25  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO        real_cost   7850.6667  -315.5833 -0.0402      0.0068
+531     0.5        0.15  560.0        0.45  0.15         0.0      5.0  7200  FEAT-VoI  FEAT-FIFO        real_cost   9648.1667  -177.0000 -0.0183      0.0010
+532     0.5        0.15  560.0        0.45  0.15         0.0     20.0  7200  FEAT-VoI  FEAT-FIFO        real_cost   7024.4167  -180.1667 -0.0256      0.0093
+533     0.5        0.15  560.0        0.45  0.15         0.3     10.0  7200  FEAT-VoI  FEAT-FIFO        real_cost   9727.8333  -338.4167 -0.0348      0.0005
+534     0.5        0.15  560.0        0.45  0.30         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO        real_cost   7644.2500  -196.5833 -0.0257      0.0005
+535     0.5        0.15  560.0        0.65  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO        real_cost   8850.0833  -258.5000 -0.0292      0.0010
+536     0.5        0.50  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO        real_cost   9880.0000  -538.2500 -0.0545      0.0005
+537     0.5        0.15  760.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO        real_cost   3033.7500  -104.1667 -0.0343      0.0005
+538     2.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO        real_cost   5691.5833   -28.0833 -0.0049      0.0220
+539     5.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-FIFO        real_cost   5336.8333    -1.9167 -0.0004      1.0000
+
+-- FEAT-VoI vs FEAT-SPATIAL
+     grants  p_inst_mid   vs30  p_code_mid   s_m  p_backhaul  cost_rg     t         a             b           metric      mean_b       diff     rel  p_wilcoxon
+12      0.2        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ  20008.8927 -3528.7174 -0.1764      0.4238
+13      0.5        0.15  360.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   8138.9509  1213.0800  0.1490      0.6772
+14      0.5        0.15  560.0        0.25  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   7545.1062  2430.5843  0.3221      0.0068
+15      0.5        0.15  560.0        0.45  0.15         0.0      5.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ  11563.5217 -1277.7237 -0.1105      0.3804
+16      0.5        0.15  560.0        0.45  0.15         0.0     20.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   4189.0284  -444.4483 -0.1061      0.2783
+17      0.5        0.15  560.0        0.45  0.15         0.3     10.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   8515.9234  1924.0057  0.2259      0.2783
+18      0.5        0.15  560.0        0.45  0.30         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ  10262.6189 -2906.1746 -0.2832      0.4131
+19      0.5        0.15  560.0        0.65  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   8656.7172 -1397.8276 -0.1615      0.5693
+20      0.5        0.50  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ  10645.6490 -1448.2369 -0.1360      0.1230
+21      0.5        0.15  760.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   3825.0306  1190.9694  0.3114      0.1953
+22      2.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   3557.5484   -31.0154 -0.0087      0.1763
+23      5.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2385.3791  -135.1753 -0.0567      0.6772
+60      0.2        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.5399     0.0791  0.1465      0.4697
+61      0.5        0.15  360.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8079     0.0089  0.0110      0.6772
+62      0.5        0.15  560.0        0.25  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.6758    -0.1070 -0.1583      0.0269
+63      0.5        0.15  560.0        0.45  0.15         0.0      5.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.5576     0.0947  0.1698      0.0923
+64      0.5        0.15  560.0        0.45  0.15         0.0     20.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.6673    -0.0174 -0.0261      0.3750
+65      0.5        0.15  560.0        0.45  0.15         0.3     10.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.5842    -0.0225 -0.0385      0.5771
+66      0.5        0.15  560.0        0.45  0.30         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.6009    -0.0028 -0.0047      0.6250
+67      0.5        0.15  560.0        0.65  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7212    -0.0398 -0.0552      0.8501
+68      0.5        0.50  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7166     0.0122  0.0170      0.6377
+69      0.5        0.15  760.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.3243    -0.0552 -0.1701      0.0781
+70      2.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7221     0.0449  0.0622      0.1016
+71      5.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7782     0.0231  0.0296      0.0425
+108     0.2        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost  15576.3333  -247.0000 -0.0159      0.5693
+109     0.5        0.15  360.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost  20468.2500   179.5000  0.0088      0.5693
+110     0.5        0.15  560.0        0.25  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost   9591.5000   289.0833  0.0301      0.1294
+111     0.5        0.15  560.0        0.45  0.15         0.0      5.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost  11609.2500    65.5833  0.0056      0.8501
+112     0.5        0.15  560.0        0.45  0.15         0.0     20.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost   8932.5833  -221.0000 -0.0247      0.7910
+113     0.5        0.15  560.0        0.45  0.15         0.3     10.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost  11743.3333    95.6667  0.0081      0.6772
+114     0.5        0.15  560.0        0.45  0.30         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost   9308.5000     6.7500  0.0007      1.0000
+115     0.5        0.15  560.0        0.65  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost  10728.2500    26.0833  0.0024      0.7910
+116     0.5        0.50  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost  12294.5833  -195.3333 -0.0159      0.4697
+117     0.5        0.15  760.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost   3642.2500   246.0000  0.0675      0.1816
+118     2.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost   6546.4167   -18.1667 -0.0028      0.6772
+119     5.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-VoI  FEAT-SPATIAL        real_cost   5986.6667  -111.0833 -0.0186      0.0020
+156     0.2        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ  10581.1991 -2673.3800 -0.2527      0.2036
+157     0.5        0.15  360.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   6297.1709  -586.2306 -0.0931      0.9697
+158     0.5        0.15  560.0        0.25  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   4767.4142   -91.8462 -0.0193      0.8501
+159     0.5        0.15  560.0        0.45  0.15         0.0      5.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   6925.2569 -1599.4556 -0.2310      0.0024
+160     0.5        0.15  560.0        0.45  0.15         0.0     20.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   3195.5699  -633.9109 -0.1984      0.1016
+161     0.5        0.15  560.0        0.45  0.15         0.3     10.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   5760.7410   -83.6612 -0.0145      0.5771
+162     0.5        0.15  560.0        0.45  0.30         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   5858.2823 -1793.2483 -0.3061      0.0161
+163     0.5        0.15  560.0        0.65  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   4486.4227   102.0469  0.0227      0.7334
+164     0.5        0.50  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   5798.6739  -567.1299 -0.0978      0.5186
+165     0.5        0.15  760.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   1848.8026   243.0630  0.1315      0.5469
+166     2.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2589.8089  -308.7970 -0.1192      0.0322
+167     5.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL  false_green_occ   1824.7855    -7.4769 -0.0041      0.7002
+204     0.2        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.6954     0.0480  0.0691      0.2334
+205     0.5        0.15  360.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8629     0.0026  0.0030      0.9658
+206     0.5        0.15  560.0        0.25  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7710    -0.0131 -0.0170      0.7910
+207     0.5        0.15  560.0        0.45  0.15         0.0      5.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7457     0.0668  0.0896      0.0034
+208     0.5        0.15  560.0        0.45  0.15         0.0     20.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7159     0.0458  0.0639      0.0674
+209     0.5        0.15  560.0        0.45  0.15         0.3     10.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.6546     0.0359  0.0548      0.1748
+210     0.5        0.15  560.0        0.45  0.30         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.6698     0.0568  0.0848      0.0024
+211     0.5        0.15  560.0        0.65  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7910    -0.0166 -0.0210      0.4697
+212     0.5        0.50  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8070     0.0184  0.0228      0.4697
+213     0.5        0.15  760.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.4622     0.0013  0.0029      1.0000
+214     2.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8080     0.0173  0.0214      0.0137
+215     5.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8267     0.0058  0.0070      0.4316
+252     0.2        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost  13233.1667   -21.8333 -0.0016      0.5693
+253     0.5        0.15  360.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost  18328.1667    55.6667  0.0030      0.9097
+254     0.5        0.15  560.0        0.25  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost   8543.1667  -157.6667 -0.0185      0.0522
+255     0.5        0.15  560.0        0.45  0.15         0.0      5.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost  10547.6667  -247.7500 -0.0235      0.1143
+256     0.5        0.15  560.0        0.45  0.15         0.0     20.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost   7879.0833  -228.9167 -0.0291      0.0020
+257     0.5        0.15  560.0        0.45  0.15         0.3     10.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost  10577.0000  -266.6667 -0.0252      0.0049
+258     0.5        0.15  560.0        0.45  0.30         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost   8423.5833  -257.5000 -0.0306      0.0425
+259     0.5        0.15  560.0        0.65  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost   9531.5000    72.2500  0.0076      0.9097
+260     0.5        0.50  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost  10839.6667  -163.0000 -0.0150      0.7334
+261     0.5        0.15  760.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost   3336.0833   -12.7500 -0.0038      0.9697
+262     2.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost   6049.6667   -94.9167 -0.0157      0.0122
+263     5.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-VoI  FEAT-SPATIAL        real_cost   5582.4167   -83.0833 -0.0149      0.0005
+300     0.2        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   6796.8156 -1164.8356 -0.1714      0.5195
+301     0.5        0.15  360.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   5163.8255  -369.4717 -0.0716      0.5693
+302     0.5        0.15  560.0        0.25  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   3428.6297  -365.5072 -0.1066      0.2661
+303     0.5        0.15  560.0        0.45  0.15         0.0      5.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   5288.7715 -1037.2258 -0.1961      0.0010
+304     0.5        0.15  560.0        0.45  0.15         0.0     20.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2304.1151   -77.4433 -0.0336      0.8311
+305     0.5        0.15  560.0        0.45  0.15         0.3     10.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   4120.9276  -107.0808 -0.0260      0.7002
+306     0.5        0.15  560.0        0.45  0.30         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   3907.6687  -330.4729 -0.0846      0.3804
+307     0.5        0.15  560.0        0.65  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   3453.3144   148.0844  0.0429      0.6221
+308     0.5        0.50  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   4483.4241  -523.1889 -0.1167      0.1294
+309     0.5        0.15  760.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   1567.4192  -198.8011 -0.1268      0.2754
+310     2.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2144.1811   -66.4543 -0.0310      0.2783
+311     5.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL  false_green_occ   1613.7544     3.8843  0.0024      0.7422
+348     0.2        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8049     0.0007  0.0009      0.6377
+349     0.5        0.15  360.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8696     0.0328  0.0377      0.4697
+350     0.5        0.15  560.0        0.25  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8117     0.0032  0.0039      0.3223
+351     0.5        0.15  560.0        0.45  0.15         0.0      5.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7581     0.0753  0.0994      0.0024
+352     0.5        0.15  560.0        0.45  0.15         0.0     20.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7565     0.0387  0.0511      0.0830
+353     0.5        0.15  560.0        0.45  0.15         0.3     10.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7387    -0.0069 -0.0093      1.0000
+354     0.5        0.15  560.0        0.45  0.30         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7393     0.0119  0.0161      0.2061
+355     0.5        0.15  560.0        0.65  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8328    -0.0155 -0.0186      0.7910
+356     0.5        0.50  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8303     0.0198  0.0239      0.0923
+357     0.5        0.15  760.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.5147     0.0745  0.1448      0.1016
+358     2.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8284     0.0064  0.0077      0.4316
+359     5.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8423     0.0009  0.0011      0.8438
+396     0.2        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost  12383.9167  -276.7500 -0.0223      0.1143
+397     0.5        0.15  360.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost  17435.9167   -41.2500 -0.0024      0.2334
+398     0.5        0.15  560.0        0.25  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost   8055.1667  -185.0000 -0.0230      0.0034
+399     0.5        0.15  560.0        0.45  0.15         0.0      5.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost  10093.6667  -286.9167 -0.0284      0.0049
+400     0.5        0.15  560.0        0.45  0.15         0.0     20.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost   7346.3333   -76.5833 -0.0104      0.0923
+401     0.5        0.15  560.0        0.45  0.15         0.3     10.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost   9969.9167  -157.7500 -0.0158      0.0771
+402     0.5        0.15  560.0        0.45  0.30         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost   7923.2500  -243.5000 -0.0307      0.0122
+403     0.5        0.15  560.0        0.65  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost   9080.2500   -38.5000 -0.0042      0.2661
+404     0.5        0.50  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost  10389.0833  -252.1667 -0.0243      0.2334
+405     0.5        0.15  760.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost   3219.5833  -161.9167 -0.0503      0.0049
+406     2.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost   5873.9167   -68.0000 -0.0116      0.0005
+407     5.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-VoI  FEAT-SPATIAL        real_cost   5383.4167   -24.2500 -0.0045      0.0034
+444     0.2        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   5247.4781 -1018.9193 -0.1942      0.1016
+445     0.5        0.15  360.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   3881.4535   -54.2608 -0.0140      0.6221
+446     0.5        0.15  560.0        0.25  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2798.1945  -363.1248 -0.1298      0.0244
+447     0.5        0.15  560.0        0.45  0.15         0.0      5.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   4119.7423   -91.3038 -0.0222      0.5186
+448     0.5        0.15  560.0        0.45  0.15         0.0     20.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2059.0649  -263.5322 -0.1280      0.0977
+449     0.5        0.15  560.0        0.45  0.15         0.3     10.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   3521.4690  -276.6816 -0.0786      0.1230
+450     0.5        0.15  560.0        0.45  0.30         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   3264.6980  -112.5571 -0.0345      0.6377
+451     0.5        0.15  560.0        0.65  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2901.7147  -160.5534 -0.0553      0.3804
+452     0.5        0.50  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   3507.1935  -296.5126 -0.0845      0.2661
+453     0.5        0.15  760.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   1372.2306  -286.6623 -0.2089      0.0742
+454     2.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   2083.8128  -136.6633 -0.0656      0.0547
+455     5.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL  false_green_occ   1625.8213    -7.5938 -0.0047      1.0000
+492     0.2        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8354     0.0147  0.0176      0.2061
+493     0.5        0.15  360.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.9097     0.0095  0.0105      0.4697
+494     0.5        0.15  560.0        0.25  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8336     0.0271  0.0325      0.0488
+495     0.5        0.15  560.0        0.45  0.15         0.0      5.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8045     0.0334  0.0416      0.0640
+496     0.5        0.15  560.0        0.45  0.15         0.0     20.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7615     0.0347  0.0456      0.0391
+497     0.5        0.15  560.0        0.45  0.15         0.3     10.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7564     0.0112  0.0148      0.6377
+498     0.5        0.15  560.0        0.45  0.30         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.7927     0.0200  0.0252      0.1748
+499     0.5        0.15  560.0        0.65  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8627     0.0110  0.0128      0.1934
+500     0.5        0.50  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8500     0.0459  0.0540      0.0537
+501     0.5        0.15  760.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.5767     0.0564  0.0979      0.0547
+502     2.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8362     0.0038  0.0046      0.0156
+503     5.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL      red_flagged      0.8438     0.0004  0.0005      1.0000
+540     0.2        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost  11729.5833  -151.5000 -0.0129      0.2036
+541     0.5        0.15  360.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost  16620.0000   -55.0000 -0.0033      0.3013
+542     0.5        0.15  560.0        0.25  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   7741.5000  -206.4167 -0.0267      0.0034
+543     0.5        0.15  560.0        0.45  0.15         0.0      5.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   9639.1667  -168.0000 -0.0174      0.0122
+544     0.5        0.15  560.0        0.45  0.15         0.0     20.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   7106.4167  -262.1667 -0.0369      0.0161
+545     0.5        0.15  560.0        0.45  0.15         0.3     10.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   9573.2500  -183.8333 -0.0192      0.0161
+546     0.5        0.15  560.0        0.45  0.30         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   7526.1667   -78.5000 -0.0104      0.0342
+547     0.5        0.15  560.0        0.65  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   8683.0833   -91.5000 -0.0105      0.0522
+548     0.5        0.50  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   9856.7500  -515.0000 -0.0522      0.0005
+549     0.5        0.15  760.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   3037.4167  -107.8333 -0.0355      0.0005
+550     2.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   5723.0833   -59.5833 -0.0104      0.0005
+551     5.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-VoI  FEAT-SPATIAL        real_cost   5336.4167    -1.5000 -0.0003      0.2500
+
+-- FEAT-FIFO vs RAW-FIFO
+     grants  p_inst_mid   vs30  p_code_mid   s_m  p_backhaul  cost_rg     t          a         b           metric      mean_b        diff     rel  p_wilcoxon
+24      0.2        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ  29469.1093  -9636.6541 -0.3270      0.0420
+25      0.5        0.15  360.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ  69141.8603 -57139.3234 -0.8264      0.0034
+26      0.5        0.15  560.0        0.25  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ  20927.5563 -12443.0412 -0.5946      0.0068
+27      0.5        0.15  560.0        0.45  0.15         0.0      5.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ  42248.8498 -26208.9953 -0.6203      0.0137
+28      0.5        0.15  560.0        0.45  0.15         0.0     20.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ  13701.2730  -9147.7611 -0.6677      0.0537
+29      0.5        0.15  560.0        0.45  0.15         0.3     10.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ  37210.2833 -28747.7216 -0.7726      0.1016
+30      0.5        0.15  560.0        0.45  0.30         0.0     10.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ  21511.4532 -12652.2889 -0.5882      0.0049
+31      0.5        0.15  560.0        0.65  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ  19033.2394 -11475.6113 -0.6029      0.0049
+32      0.5        0.50  560.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ  36368.7773 -24535.0933 -0.6746      0.0020
+33      0.5        0.15  760.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ   6153.1053  -3150.9232 -0.5121      0.0039
+34      2.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ  12051.5034  -7484.2542 -0.6210      0.0005
+35      5.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO  false_green_occ  14681.3592 -12200.7996 -0.8310      0.0005
+72      0.2        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.3605      0.1380  0.3828      0.0674
+73      0.5        0.15  360.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.5418      0.1979  0.3653      0.0049
+74      0.5        0.15  560.0        0.25  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.3423      0.2677  0.7820      0.0029
+75      0.5        0.15  560.0        0.45  0.15         0.0      5.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.2490      0.2718  1.0917      0.0029
+76      0.5        0.15  560.0        0.45  0.15         0.0     20.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.4218      0.2123  0.5033      0.0137
+77      0.5        0.15  560.0        0.45  0.15         0.3     10.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.3957      0.1420  0.3588      0.2783
+78      0.5        0.15  560.0        0.45  0.30         0.0     10.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.3578      0.2554  0.7137      0.0049
+79      0.5        0.15  560.0        0.65  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.4727      0.2713  0.5740      0.0068
+80      0.5        0.50  560.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.3721      0.3248  0.8729      0.0020
+81      0.5        0.15  760.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.1388      0.2142  1.5433      0.0039
+82      2.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.3420      0.3946  1.1540      0.0005
+83      5.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO      red_flagged      0.2994      0.4096  1.3682      0.0024
+120     0.2        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO        real_cost  17087.7500  -1352.8333 -0.0792      0.0425
+121     0.5        0.15  360.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO        real_cost  35439.1667 -13883.9167 -0.3918      0.0005
+122     0.5        0.15  560.0        0.25  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO        real_cost  12630.9167  -2985.0000 -0.2363      0.0005
+123     0.5        0.15  560.0        0.45  0.15         0.0      5.0   600  FEAT-FIFO  RAW-FIFO        real_cost  13586.1667  -1775.0833 -0.1307      0.0005
+124     0.5        0.15  560.0        0.45  0.15         0.0     20.0   600  FEAT-FIFO  RAW-FIFO        real_cost  13563.4167  -4627.1667 -0.3412      0.0020
+125     0.5        0.15  560.0        0.45  0.15         0.3     10.0   600  FEAT-FIFO  RAW-FIFO        real_cost  15784.1667  -4160.6667 -0.2636      0.0005
+126     0.5        0.15  560.0        0.45  0.30         0.0     10.0   600  FEAT-FIFO  RAW-FIFO        real_cost  12173.4167  -3046.9167 -0.2503      0.0010
+127     0.5        0.15  560.0        0.65  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO        real_cost  13444.5833  -2586.4167 -0.1924      0.0010
+128     0.5        0.50  560.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO        real_cost  16611.5000  -3483.1667 -0.2097      0.0010
+129     0.5        0.15  760.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO        real_cost   4481.3333   -610.8333 -0.1363      0.0171
+130     2.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO        real_cost   8789.8333  -2014.1667 -0.2291      0.0005
+131     5.0        0.15  560.0        0.45  0.15         0.0     10.0   600  FEAT-FIFO  RAW-FIFO        real_cost   9090.3333  -3105.2500 -0.3416      0.0005
+168     0.2        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ  24635.5684 -14184.0557 -0.5758      0.0098
+169     0.5        0.15  360.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ  26313.6019 -19035.1243 -0.7234      0.0024
+170     0.5        0.15  560.0        0.25  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ  13505.8815  -8027.9365 -0.5944      0.0093
+171     0.5        0.15  560.0        0.45  0.15         0.0      5.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ  26420.3730 -18512.0072 -0.7007      0.0024
+172     0.5        0.15  560.0        0.45  0.15         0.0     20.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ   7254.6906  -4122.4545 -0.5682      0.0029
+173     0.5        0.15  560.0        0.45  0.15         0.3     10.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ  22441.7257 -16709.7207 -0.7446      0.0049
+174     0.5        0.15  560.0        0.45  0.30         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ  19021.6892 -13356.3109 -0.7022      0.0024
+175     0.5        0.15  560.0        0.65  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ  13595.2592  -8303.8973 -0.6108      0.0034
+176     0.5        0.50  560.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ  19730.3161 -12963.6169 -0.6570      0.0010
+177     0.5        0.15  760.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ   3902.3705  -1831.0073 -0.4692      0.0488
+178     2.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ   8663.1736  -5975.7608 -0.6898      0.0005
+179     5.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO  false_green_occ   9204.9638  -7607.1827 -0.8264      0.0010
+216     0.2        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.4647      0.2067  0.4448      0.0186
+217     0.5        0.15  360.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.6579      0.1782  0.2708      0.0024
+218     0.5        0.15  560.0        0.25  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.5481      0.1912  0.3488      0.0068
+219     0.5        0.15  560.0        0.45  0.15         0.0      5.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.3635      0.3256  0.8957      0.0010
+220     0.5        0.15  560.0        0.45  0.15         0.0     20.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.5222      0.1913  0.3664      0.0020
+221     0.5        0.15  560.0        0.45  0.15         0.3     10.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.4729      0.1815  0.3838      0.0098
+222     0.5        0.15  560.0        0.45  0.30         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.4775      0.2245  0.4702      0.0068
+223     0.5        0.15  560.0        0.65  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.6083      0.2064  0.3393      0.0024
+224     0.5        0.50  560.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.5440      0.2268  0.4170      0.0068
+225     0.5        0.15  760.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.2461      0.2126  0.8637      0.0098
+226     2.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.4668      0.3392  0.7268      0.0005
+227     5.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO      red_flagged      0.4120      0.4262  1.0346      0.0005
+264     0.2        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO        real_cost  15908.3333  -2377.3333 -0.1494      0.0005
+265     0.5        0.15  360.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO        real_cost  27854.4167  -8870.0000 -0.3184      0.0005
+266     0.5        0.15  560.0        0.25  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO        real_cost  11024.0833  -2283.5000 -0.2071      0.0005
+267     0.5        0.15  560.0        0.45  0.15         0.0      5.0  1800  FEAT-FIFO  RAW-FIFO        real_cost  12646.0000  -1892.6667 -0.1497      0.0005
+268     0.5        0.15  560.0        0.45  0.15         0.0     20.0  1800  FEAT-FIFO  RAW-FIFO        real_cost  10564.6667  -2583.1667 -0.2445      0.0005
+269     0.5        0.15  560.0        0.45  0.15         0.3     10.0  1800  FEAT-FIFO  RAW-FIFO        real_cost  14129.6667  -3454.7500 -0.2445      0.0005
+270     0.5        0.15  560.0        0.45  0.30         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO        real_cost  11343.7500  -3034.1667 -0.2675      0.0005
+271     0.5        0.15  560.0        0.65  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO        real_cost  12193.5000  -2426.9167 -0.1990      0.0005
+272     0.5        0.50  560.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO        real_cost  14212.6667  -2754.4167 -0.1938      0.0005
+273     0.5        0.15  760.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO        real_cost   4123.9167   -706.5000 -0.1713      0.0024
+274     2.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO        real_cost   8014.1667  -1868.2500 -0.2331      0.0005
+275     5.0        0.15  560.0        0.45  0.15         0.0     10.0  1800  FEAT-FIFO  RAW-FIFO        real_cost   7816.5833  -2274.3333 -0.2910      0.0005
+312     0.2        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ  19372.9150 -12915.3030 -0.6667      0.0005
+313     0.5        0.15  360.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ  17070.0009 -11566.6608 -0.6776      0.0005
+314     0.5        0.15  560.0        0.25  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ  11315.1639  -7625.1131 -0.6739      0.0010
+315     0.5        0.15  560.0        0.45  0.15         0.0      5.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ  16000.8889 -10374.0433 -0.6483      0.0024
+316     0.5        0.15  560.0        0.45  0.15         0.0     20.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ   5945.5345  -3668.9103 -0.6171      0.0010
+317     0.5        0.15  560.0        0.45  0.15         0.3     10.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ  15269.5282 -10693.7054 -0.7003      0.0098
+318     0.5        0.15  560.0        0.45  0.30         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ  14765.3498 -10409.9733 -0.7050      0.0015
+319     0.5        0.15  560.0        0.65  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ  10988.5443  -7033.9725 -0.6401      0.0005
+320     0.5        0.50  560.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ  15574.7760 -10913.7925 -0.7007      0.0005
+321     0.5        0.15  760.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ   2637.3270   -785.8907 -0.2980      0.3008
+322     2.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ   7755.0937  -5561.2844 -0.7171      0.0005
+323     5.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO  false_green_occ   9078.9023  -7426.1869 -0.8180      0.0005
+360     0.2        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.4818      0.2822  0.5857      0.0005
+361     0.5        0.15  360.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.7146      0.1578  0.2208      0.0005
+362     0.5        0.15  560.0        0.25  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.5549      0.2320  0.4181      0.0010
+363     0.5        0.15  560.0        0.45  0.15         0.0      5.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.5572      0.1984  0.3562      0.0010
+364     0.5        0.15  560.0        0.45  0.15         0.0     20.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.5745      0.1979  0.3445      0.0010
+365     0.5        0.15  560.0        0.45  0.15         0.3     10.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.5541      0.1446  0.2609      0.0537
+366     0.5        0.15  560.0        0.45  0.30         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.5485      0.1809  0.3298      0.0161
+367     0.5        0.15  560.0        0.65  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.6380      0.2090  0.3276      0.0005
+368     0.5        0.50  560.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.5843      0.2379  0.4071      0.0010
+369     0.5        0.15  760.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.3320      0.1521  0.4580      0.0195
+370     2.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.5318      0.2973  0.5591      0.0005
+371     5.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO      red_flagged      0.3952      0.4435  1.1221      0.0005
+408     0.2        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO        real_cost  15019.8333  -2356.5000 -0.1569      0.0005
+409     0.5        0.15  360.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO        real_cost  24070.1667  -6278.9167 -0.2609      0.0005
+410     0.5        0.15  560.0        0.25  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO        real_cost  10365.1667  -2122.7500 -0.2048      0.0005
+411     0.5        0.15  560.0        0.45  0.15         0.0      5.0  3600  FEAT-FIFO  RAW-FIFO        real_cost  12155.0000  -2047.0833 -0.1684      0.0005
+412     0.5        0.15  560.0        0.45  0.15         0.0     20.0  3600  FEAT-FIFO  RAW-FIFO        real_cost   9516.9167  -2169.5000 -0.2280      0.0005
+413     0.5        0.15  560.0        0.45  0.15         0.3     10.0  3600  FEAT-FIFO  RAW-FIFO        real_cost  13196.9167  -3021.2500 -0.2289      0.0005
+414     0.5        0.15  560.0        0.45  0.30         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO        real_cost  10590.0000  -2709.3333 -0.2558      0.0005
+415     0.5        0.15  560.0        0.65  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO        real_cost  11571.8333  -2364.7500 -0.2044      0.0005
+416     0.5        0.50  560.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO        real_cost  12986.5000  -2329.0000 -0.1793      0.0005
+417     0.5        0.15  760.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO        real_cost   3772.2500   -588.4167 -0.1560      0.0010
+418     2.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO        real_cost   7948.3333  -2035.8333 -0.2561      0.0005
+419     5.0        0.15  560.0        0.45  0.15         0.0     10.0  3600  FEAT-FIFO  RAW-FIFO        real_cost   7547.5000  -2163.2500 -0.2866      0.0005
+456     0.2        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ  11840.1898  -6975.3834 -0.5891      0.0005
+457     0.5        0.15  360.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ  12546.7701  -8327.9193 -0.6638      0.0005
+458     0.5        0.15  560.0        0.25  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ   8431.5156  -5591.8337 -0.6632      0.0015
+459     0.5        0.15  560.0        0.45  0.15         0.0      5.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ  13403.0400  -8917.1499 -0.6653      0.0024
+460     0.5        0.15  560.0        0.45  0.15         0.0     20.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ   4802.7895  -2689.8057 -0.5601      0.0020
+461     0.5        0.15  560.0        0.45  0.15         0.3     10.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ  11296.0229  -7534.6064 -0.6670      0.0020
+462     0.5        0.15  560.0        0.45  0.30         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ  10965.5740  -7848.2507 -0.7157      0.0024
+463     0.5        0.15  560.0        0.65  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ   8453.9546  -5161.4839 -0.6105      0.0005
+464     0.5        0.50  560.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ  12434.2822  -8869.9058 -0.7133      0.0005
+465     0.5        0.15  760.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ   2914.5388  -1447.1449 -0.4965      0.0195
+466     2.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ   7260.3273  -5207.8382 -0.7173      0.0005
+467     5.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO  false_green_occ   8351.4898  -6714.3845 -0.8040      0.0005
+504     0.2        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.6513      0.1532  0.2352      0.0005
+505     0.5        0.15  360.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.7535      0.1457  0.1933      0.0005
+506     0.5        0.15  560.0        0.25  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.6205      0.1935  0.3119      0.0010
+507     0.5        0.15  560.0        0.45  0.15         0.0      5.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.5978      0.1939  0.3243      0.0010
+508     0.5        0.15  560.0        0.45  0.15         0.0     20.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.6243      0.1557  0.2494      0.0029
+509     0.5        0.15  560.0        0.45  0.15         0.3     10.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.5830      0.1697  0.2910      0.0010
+510     0.5        0.15  560.0        0.45  0.30         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.6337      0.1405  0.2217      0.0068
+511     0.5        0.15  560.0        0.65  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.6902      0.1784  0.2585      0.0005
+512     0.5        0.50  560.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.6566      0.1850  0.2817      0.0005
+513     0.5        0.15  760.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.3626      0.2102  0.5797      0.0039
+514     2.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.5584      0.2834  0.5075      0.0005
+515     5.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO      red_flagged      0.4449      0.3985  0.8957      0.0005
+552     0.2        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO        real_cost  14053.5833  -2164.6667 -0.1540      0.0005
+553     0.5        0.15  360.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO        real_cost  22052.6667  -5173.4167 -0.2346      0.0005
+554     0.5        0.15  560.0        0.25  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO        real_cost   9491.5000  -1640.8333 -0.1729      0.0005
+555     0.5        0.15  560.0        0.45  0.15         0.0      5.0  7200  FEAT-FIFO  RAW-FIFO        real_cost  11878.5000  -2230.3333 -0.1878      0.0005
+556     0.5        0.15  560.0        0.45  0.15         0.0     20.0  7200  FEAT-FIFO  RAW-FIFO        real_cost   9001.0833  -1976.6667 -0.2196      0.0005
+557     0.5        0.15  560.0        0.45  0.15         0.3     10.0  7200  FEAT-FIFO  RAW-FIFO        real_cost  12876.4167  -3148.5833 -0.2445      0.0005
+558     0.5        0.15  560.0        0.45  0.30         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO        real_cost   9802.4167  -2158.1667 -0.2202      0.0005
+559     0.5        0.15  560.0        0.65  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO        real_cost  10993.6667  -2143.5833 -0.1950      0.0005
+560     0.5        0.50  560.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO        real_cost  12401.5833  -2521.5833 -0.2033      0.0005
+561     0.5        0.15  760.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO        real_cost   3647.8333   -614.0833 -0.1683      0.0005
+562     2.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO        real_cost   7679.2500  -1987.6667 -0.2588      0.0005
+563     5.0        0.15  560.0        0.45  0.15         0.0     10.0  7200  FEAT-FIFO  RAW-FIFO        real_cost   7312.2500  -1975.4167 -0.2702      0.0005
+
+sens scenario stats:
+                                                               n_red  bs_off_t0   n_inst
+grants p_inst_mid vs30  p_code_mid s_m  p_backhaul cost_rg                              
+0.2    0.15       560.0 0.45       0.15 0.0        10.0     1191.083      0.801   5362.0
+0.5    0.15       360.0 0.45       0.15 0.0        10.0     3461.417      0.817   5419.0
+                  560.0 0.25       0.15 0.0        10.0      869.000      0.803   5361.0
+                        0.45       0.15 0.0        5.0      1287.583      0.801   5472.0
+                                                   20.0      586.000      0.804   5454.0
+                                        0.3        10.0     1110.333      0.867   5478.0
+                                   0.30 0.0        10.0      923.083      0.791   5428.0
+                        0.65       0.15 0.0        10.0      938.667      0.797   5487.0
+                  760.0 0.45       0.15 0.0        10.0      279.750      0.788   5460.0
+       0.50       560.0 0.45       0.15 0.0        10.0     1246.333      0.810  19731.0
+2.0    0.15       560.0 0.45       0.15 0.0        10.0      562.833      0.799   5466.0
+5.0    0.15       560.0 0.45       0.15 0.0        10.0      710.667      0.813   5517.0
+
+sens oracle red_flagged / prior FG / oracle FG:
+                                                            red_flagged  false_green_occ  false_green_occ
+grants p_inst_mid vs30  p_code_mid s_m  p_backhaul cost_rg                                               
+0.2    0.15       560.0 0.45       0.15 0.0        10.0           0.886        60320.976         2434.462
+0.5    0.15       360.0 0.45       0.15 0.0        10.0           0.930        61870.227         2966.179
+                  560.0 0.25       0.15 0.0        10.0           0.878        46031.824         1920.840
+                        0.45       0.15 0.0        5.0            0.858        75979.196         3126.592
+                                                   20.0           0.812         9906.856         1590.035
+                                        0.3        10.0           0.801        67091.432         2401.777
+                                   0.30 0.0        10.0           0.838        51281.441         2115.133
+                        0.65       0.15 0.0        10.0           0.892        52595.371         2257.917
+                  760.0 0.45       0.15 0.0        10.0           0.668        15600.746          897.103
+       0.50       560.0 0.45       0.15 0.0        10.0           0.934        71799.719         1467.784
+2.0    0.15       560.0 0.45       0.15 0.0        10.0           0.843        30363.977         1960.580
+5.0    0.15       560.0 0.45       0.15 0.0        10.0           0.844        43894.559         1618.227

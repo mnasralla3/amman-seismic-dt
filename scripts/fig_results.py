@@ -38,7 +38,7 @@ for i, suite in enumerate(['main_normal', 'main_stress']):
         A.axhline(orc, color='k', ls='--', lw=1, label='All reports at t=0 (oracle)')
         A.set_xscale('log'); A.set_xticks([5, 10, 30, 60, 120]); A.set_xticklabels(['5', '10', '30', '60', '120'])
         net = 'normal network' if suite == 'main_normal' else 'regional blackout'
-        A.set_title(f'M{M}, {net} (n={nrep})', fontsize=9)
+        A.set_title(f'Mw {M}, {net} (n={nrep})', fontsize=9)
         if j == 0:
             A.set_ylabel('Occupants in unsafe buildings\ntagged safe (mean)')
         if i == 1:
