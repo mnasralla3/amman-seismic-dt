@@ -2,7 +2,7 @@
 
 Code, data and results for the paper
 
-> M. Nasralla and N. K. Shatarat, **"A Coupled Seismic–Communication Digital Twin for Rapid Post-Earthquake Building Safety Tagging: Edge Monitoring, Network Overload and Value-of-Information Scheduling in Amman, Jordan"** (submitted).
+> M. Nasralla, N. K. Shatarat and D. Barham, **"A Coupled Seismic–Communication Digital Twin for Post-Earthquake Building Safety Tagging under Network Overload"** (submitted).
 
 In each Monte Carlo realisation, one spatially correlated ground-motion field drives building damage, base-station and power failures, the delivery of structural-health-monitoring (SHM) reports over the surviving NB-IoT network, and a regional Bayesian update of green/yellow/red safety tags for 72,768 buildings in Amman. All results come from simulation; every model and dataset used is open and cited below.
 
