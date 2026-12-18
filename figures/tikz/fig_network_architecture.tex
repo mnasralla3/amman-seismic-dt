@@ -1,0 +1,205 @@
+% Network architecture of the simulated SHM monitoring system (Figure 2)
+% Compile: pdflatex fig_network_architecture.tex
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.misc,backgrounds,fit,decorations.pathmorphing}
+
+% ---------- colours ----------
+\definecolor{cUp}{HTML}{1F5FA8}     % NB-IoT uplink
+\definecolor{cBH}{HTML}{2E7D32}     % backhaul / data path
+\definecolor{cCtl}{HTML}{6A3D9A}    % VoI control
+\definecolor{cPwr}{HTML}{D95F02}    % mains power
+\definecolor{cFail}{HTML}{C62828}   % failure
+\definecolor{cLost}{HTML}{8A8A8A}   % lost link
+\definecolor{cBand}{HTML}{F3F5F8}
+\definecolor{cBandB}{HTML}{E8ECF2}
+\definecolor{cEdge}{HTML}{0B2E59}
+\definecolor{tGreen}{HTML}{DDF0DA}
+\definecolor{tYellow}{HTML}{FFF1C2}
+\definecolor{tRed}{HTML}{F8D3D0}
+\definecolor{cBox}{HTML}{FFFFFF}
+
+\tikzset{
+  >={Stealth[length=2.4mm,width=1.8mm]},
+  band/.style={fill=#1, draw=none},
+  tier/.style={font=\footnotesize\bfseries, text=black!75, rotate=90, anchor=center, align=center},
+  sys/.style={draw=black!70, fill=cBox, rounded corners=2pt, line width=0.6pt, align=center, font=\footnotesize},
+  edgenode/.style={draw=cEdge, fill=cEdge, text=white, rounded corners=1.5pt, minimum width=11mm,
+                   minimum height=5mm, font=\scriptsize\bfseries},
+  sensor/.style={draw=black, fill=black, minimum size=1.6mm, inner sep=0pt, rectangle},
+  bus/.style={draw=black!65, line width=0.6pt},
+  uplink/.style={draw=cUp, line width=0.9pt, ->},
+  backhaul/.style={draw=cBH, line width=1.1pt, ->},
+  control/.style={draw=cCtl, line width=0.9pt, dashed, ->},
+  power/.style={draw=cPwr, line width=0.9pt, dash pattern=on 4pt off 2pt},
+  lost/.style={draw=cLost, line width=0.8pt, dotted},
+  note/.style={font=\scriptsize, text=black!80, align=left},
+  failx/.style={draw=cFail, line width=1.3pt},
+}
+
+% ---------- icons ----------
+% base-station mast with antenna; anchor at foot centre
+\tikzset{pics/mast/.style={code={
+  \draw[line width=0.7pt,black!80] (-0.28,0) -- (0,1.35) -- (0.28,0);
+  \draw[line width=0.5pt,black!60] (-0.21,0.33) -- (0.14,0.67) (0.21,0.33) -- (-0.14,0.67)
+                                   (-0.14,0.67) -- (0.07,1.01) (0.14,0.67) -- (-0.07,1.01);
+  \fill[#1] (0,1.42) circle (0.07);
+  \foreach \r in {0.22,0.36} {
+    \draw[#1,line width=0.7pt] ($(0,1.42)+(35:\r)$) arc (35:-35:\r);
+    \draw[#1,line width=0.7pt] ($(0,1.42)+(145:\r)$) arc (145:215:\r);
+  }
+}}}
+% server rack; anchor at lower-left
+\tikzset{pics/rack/.style={code={
+  \draw[fill=black!8,draw=black!70,line width=0.5pt,rounded corners=0.8pt] (0,0) rectangle (0.62,0.9);
+  \foreach \y in {0.12,0.39,0.66} {
+    \draw[fill=white,draw=black!60,line width=0.4pt] (0.07,\y) rectangle (0.55,\y+0.18);
+    \fill[cBH] (0.47,\y+0.09) circle (0.025);
+  }
+}}}
+% battery; anchor at lower-left
+\tikzset{pics/battery/.style={code={
+  \draw[fill=#1,draw=black!70,line width=0.5pt] (0,0) rectangle (0.42,0.2);
+  \fill[black!70] (0.42,0.06) rectangle (0.47,0.14);
+}}}
+% small antenna stub on a device; anchor at foot
+\tikzset{pics/stub/.style={code={
+  \draw[line width=0.7pt] (0,0) -- (0,0.28);
+  \fill (0,0.31) circle (0.045);
+}}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% ================= tier bands =================
+\def\XL{0.0}\def\XR{17.2}
+\fill[cBand]  (\XL,-0.75) rectangle (\XR,2.05);   % sensing
+\fill[cBandB] (\XL,2.05)  rectangle (\XR,4.25);   % edge
+\fill[cBand]  (\XL,4.25)  rectangle (\XR,7.05);   % access
+\fill[cBandB] (\XL,7.05)  rectangle (\XR,8.65);   % core
+\fill[cBand]  (\XL,8.65)  rectangle (\XR,10.55);  % application
+\foreach \y in {2.05,4.25,7.05,8.65} \draw[white,line width=1.2pt] (\XL,\y) -- (\XR,\y);
+\draw[black!25,line width=0.5pt] (1.05,-0.75) -- (1.05,10.55);
+
+\node[tier] at (0.52,0.65)  {Sensing};
+\node[tier] at (0.52,3.15)  {Edge\\processing};
+\node[tier] at (0.52,5.65)  {NB-IoT access\\and power};
+\node[tier] at (0.52,7.85)  {Core};
+\node[tier] at (0.52,9.60)  {Application};
+
+% ================= instrumented buildings =================
+% \bldg{x}{fill}{label}{name}
+\newcommand{\bldg}[4]{%
+  \draw[fill=#2,draw=black!55,line width=0.6pt] (#1-0.85,0.15) rectangle (#1+0.85,3.75);
+  \foreach \fy in {0.85,1.55,2.4} \draw[black!20,line width=0.4pt] (#1-0.85,\fy) -- (#1+0.85,\fy);
+  \node[sensor] (#4s1) at (#1-0.45,0.45) {};
+  \node[sensor] (#4s2) at (#1-0.45,1.15) {};
+  \node[sensor] (#4s3) at (#1-0.45,1.80) {};
+  \node[edgenode] (#4e) at (#1+0.15,3.20) {Edge};
+  \draw[bus] (#4s1) -- (#4s3) -- (#1-0.45,3.20) -- (#4e.west);
+  \draw[bus] (#4s2) -- ++(0,0);
+  \pic at (#4e.north) {stub};
+  \node[font=\scriptsize,align=center,text=black!85] at (#1,-0.38) {#3};
+}
+\bldg{2.35}{tGreen}{A1 \textbullet{} 2-storey\\pre-code}{b1}
+\bldg{4.65}{tYellow}{A2 \textbullet{} 4-storey\\pre-code}{b2}
+\bldg{6.95}{tRed}{A2 \textbullet{} 4-storey\\pre-code}{b3}
+\bldg{9.25}{tGreen}{A4 \textbullet{} 8-storey\\code-designed}{b4}
+
+% node lost in the red-tagged building
+\draw[failx] ($(b3e.center)+(-0.42,-0.22)$) -- ($(b3e.center)+(0.42,0.22)$);
+\draw[failx] ($(b3e.center)+(-0.42,0.22)$) -- ($(b3e.center)+(0.42,-0.22)$);
+
+% sensing / edge notes
+\node[note,anchor=west] at (10.6,1.15) {%
+  \tikz[baseline=-0.6ex]\node[sensor]{};\;\;MEMS accelerometers at ground,\\
+  \phantom{\tikz\node[sensor]{};\;\;}mid-height and roof, wired to the node};
+\node[note,anchor=west] at (10.6,3.15) {%
+  Edge node: peak inter-storey drift and\\
+  frequency shift $\rightarrow$ 2\,kbit report, 60\,s after\\
+  shaking (raw-waveform policy: $\approx$1\,Mbit)};
+
+% ================= access network =================
+\coordinate (bs1) at (6.10,4.55);
+\coordinate (bs2) at (12.10,4.55);
+\pic at (bs1) {mast=cUp};
+\pic at (bs2) {mast=black!45};
+\node[font=\footnotesize,anchor=east] at ($(bs1)+(-0.45,1.72)$) {\textbf{Site 1} (on air)};
+\node[font=\footnotesize\bfseries,anchor=west,text=cFail] at ($(bs2)+(0.55,1.30)$) {Site 2 (off air)};
+% site 2 failed
+\draw[failx] ($(bs2)+(-0.35,0.95)$) -- ($(bs2)+(0.35,1.75)$);
+\draw[failx] ($(bs2)+(-0.35,1.75)$) -- ($(bs2)+(0.35,0.95)$);
+
+% batteries
+\pic at ($(bs1)+(-1.05,0.05)$) {battery=cPwr!45};
+\node[font=\scriptsize,anchor=east] at ($(bs1)+(-1.10,0.15)$) {battery};
+
+% substation and mains
+\node[sys,minimum width=1.5cm,minimum height=0.75cm,fill=cPwr!12] (sub) at (15.95,5.80) {Substation\\[-1pt]\scriptsize Hazus PGA fragility\\[-2pt]\scriptsize or regional blackout};
+\draw[power] (sub.south) -- (15.95,4.43) -- ($(bs1)+(0,-0.12)$);
+\draw[power] ($(bs1)+(0,-0.12)$) -- (bs1);
+\draw[power] ($(bs2)+(0,-0.12)$) -- (bs2);
+
+\node[note,anchor=west,text=cFail] at ($(bs2)+(0.55,0.80)$)
+  {host red-tagged, or\\mains lost, no battery};
+
+% radio links: edge -> site 1
+\coordinate (ant1) at ($(bs1)+(0,1.42)$);
+\coordinate (ant2) at ($(bs2)+(0,1.42)$);
+\foreach \b in {b1,b2} \draw[uplink] ($(\b e.north)+(0,0.33)$) -- ($(ant1)+(-0.30,-0.08)$);
+\draw[uplink] ($(b4e.north)+(0,0.33)$) -- ($(ant1)+(0.30,-0.10)$);
+% A4 previously served by site 2 (lost) -> re-attached to site 1
+\draw[lost] ($(b4e.north)+(0.05,0.33)$) -- ($(ant2)+(-0.30,-0.08)$);
+\node[note,anchor=west,text=cUp] at (1.35,5.95)
+  {NB-IoT uplink\\0.9\,GHz, MCL 164\,dB};
+\node[note,anchor=west,text=cLost!60!black] at (7.85,5.75)
+  {re-attach to nearest alive site\\(coupling loss 126 $\rightarrow$ 141--146\,dB)};
+
+% ================= core =================
+\node[sys,minimum width=4.1cm,minimum height=1.0cm,fill=cUp!8] (epc) at (7.15,7.85)
+  {\textbf{Mobile core (EPC)}\\[-1pt]\scriptsize MME: paging, access control \textbullet{} S-GW/P-GW};
+% backhaul and control between site 1 and the core
+\draw[backhaul] ($(ant1)+(-0.12,0.42)$) -- ($(epc.south)+(-1.17,0)$);
+\draw[control]  ($(epc.south)+(-0.55,0)$) -- ($(ant1)+(0.50,0.40)$);
+\draw[lost] ($(ant2)+(0,0.45)$) |- ($(epc.east)+(0,-0.2)$);
+\node[note,anchor=east,text=cBH] at ($(epc.south)+(-1.25,-0.55)$) {backhaul};
+\node[note,anchor=west,text=cCtl,align=left] at ($(epc.south)+(-0.25,-0.62)$) {access grants\\and paging (EAB)};
+
+% legend
+\begin{scope}[shift={(2.2,-2.3)}]
+  \draw[uplink]   (0,1) -- (0.7,1);       \node[note,anchor=west] at (0.8,1)  {SHM report (uplink)};
+  \draw[backhaul] (0,0.5) -- (0.7,0.5);   \node[note,anchor=west] at (0.8,0.5) {backhaul / data path};
+  \draw[control]  (5,1) -- (5.7,1);       \node[note,anchor=west] at (5.8,1)  {VoI control: priority, grants, paging};
+  \draw[bus]      (5,0.5) -- (5.7,0.5);   \node[note,anchor=west] at (5.8,0.5) {wired sensor bus};
+  \draw[power]    (10.6,1) -- (11.3,1);   \node[note,anchor=west] at (11.4,1) {mains power};
+  \draw[lost]     (10.6,0.5) -- (11.3,0.5); \node[note,anchor=west] at (11.4,0.5) {link lost when its site went off air};
+\end{scope}
+
+% ================= application =================
+\node[sys,minimum width=4.4cm,minimum height=1.5cm,fill=cCtl!7] (dt) at (7.15,9.60) {};
+\pic at ($(dt.west)+(0.25,-0.45)$) {rack};
+\node[anchor=west,align=left,font=\footnotesize] at ($(dt.west)+(1.05,0)$)
+  {\textbf{Digital-twin server}\\[1pt]\scriptsize Bayesian damage model\\
+   \scriptsize VoI scheduler, every 60\,s\\\scriptsize Bayes-optimal tags};
+\node[sys,minimum width=3.6cm,minimum height=1.45cm,fill=cPwr!7] (eoc) at (13.3,9.60)
+  {\textbf{Emergency operations}\\[1pt]\scriptsize green / yellow / red tags\\\scriptsize with probabilities, over time};
+
+\draw[backhaul] ($(epc.north)+(-0.9,0)$) -- ($(dt.south)+(-0.9,0)$)
+   node[midway,left,note,text=cBH] {reports};
+\draw[control]  ($(dt.south)+(0.9,0)$) -- ($(epc.north)+(0.9,0)$)
+   node[midway,right,note,text=cCtl] {priority list};
+\draw[->,line width=0.9pt,black!70] (dt.east) -- (eoc.west) node[midway,above,note] {tags};
+
+% building-tag key
+\begin{scope}[shift={(13.0,-0.55)}]
+  \foreach \c/\t [count=\i] in {tGreen/green,tYellow/yellow,tRed/red} {
+    \draw[fill=\c,draw=black!55] ({(\i-1)*1.3},0) rectangle ++(0.32,0.22);
+    \node[note,anchor=west] at ({(\i-1)*1.3+0.36},0.11) {\t};
+  }
+  \node[note,anchor=east] at (-0.1,0.11) {Simulated damage tag:};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
